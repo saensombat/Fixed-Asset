@@ -42,6 +42,7 @@ export type Tb_userMinAggregateOutputType = {
   email: string | null
   password: string | null
   roleId: number | null
+  status: $Enums.UserStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +53,7 @@ export type Tb_userMaxAggregateOutputType = {
   email: string | null
   password: string | null
   roleId: number | null
+  status: $Enums.UserStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +64,7 @@ export type Tb_userCountAggregateOutputType = {
   email: number
   password: number
   roleId: number
+  status: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -84,6 +87,7 @@ export type Tb_userMinAggregateInputType = {
   email?: true
   password?: true
   roleId?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -94,6 +98,7 @@ export type Tb_userMaxAggregateInputType = {
   email?: true
   password?: true
   roleId?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -104,6 +109,7 @@ export type Tb_userCountAggregateInputType = {
   email?: true
   password?: true
   roleId?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -201,6 +207,7 @@ export type Tb_userGroupByOutputType = {
   email: string
   password: string
   roleId: number
+  status: $Enums.UserStatus
   createdAt: Date
   updatedAt: Date
   _count: Tb_userCountAggregateOutputType | null
@@ -234,6 +241,7 @@ export type tb_userWhereInput = {
   email?: Prisma.StringFilter<"tb_user"> | string
   password?: Prisma.StringFilter<"tb_user"> | string
   roleId?: Prisma.IntFilter<"tb_user"> | number
+  status?: Prisma.EnumUserStatusFilter<"tb_user"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
   role?: Prisma.XOR<Prisma.Tb_roleScalarRelationFilter, Prisma.tb_roleWhereInput>
@@ -249,6 +257,7 @@ export type tb_userOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   role?: Prisma.tb_roleOrderByWithRelationInput
@@ -267,6 +276,7 @@ export type tb_userWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"tb_user"> | string
   password?: Prisma.StringFilter<"tb_user"> | string
   roleId?: Prisma.IntFilter<"tb_user"> | number
+  status?: Prisma.EnumUserStatusFilter<"tb_user"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
   role?: Prisma.XOR<Prisma.Tb_roleScalarRelationFilter, Prisma.tb_roleWhereInput>
@@ -282,6 +292,7 @@ export type tb_userOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.tb_userCountOrderByAggregateInput
@@ -300,6 +311,7 @@ export type tb_userScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"tb_user"> | string
   password?: Prisma.StringWithAggregatesFilter<"tb_user"> | string
   roleId?: Prisma.IntWithAggregatesFilter<"tb_user"> | number
+  status?: Prisma.EnumUserStatusWithAggregatesFilter<"tb_user"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"tb_user"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"tb_user"> | Date | string
 }
@@ -308,6 +320,7 @@ export type tb_userCreateInput = {
   name: string
   email: string
   password: string
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
@@ -323,6 +336,7 @@ export type tb_userUncheckedCreateInput = {
   email: string
   password: string
   roleId: number
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
@@ -335,6 +349,7 @@ export type tb_userUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
@@ -350,6 +365,7 @@ export type tb_userUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
@@ -364,6 +380,7 @@ export type tb_userCreateManyInput = {
   email: string
   password: string
   roleId: number
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -372,6 +389,7 @@ export type tb_userUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -382,6 +400,7 @@ export type tb_userUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -392,6 +411,7 @@ export type tb_userCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -407,6 +427,7 @@ export type tb_userMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -417,6 +438,7 @@ export type tb_userMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -448,6 +470,10 @@ export type Tb_userNullableScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type EnumUserStatusFieldUpdateOperationsInput = {
+  set?: $Enums.UserStatus
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -568,6 +594,7 @@ export type tb_userCreateWithoutRoleInput = {
   name: string
   email: string
   password: string
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
@@ -581,6 +608,7 @@ export type tb_userUncheckedCreateWithoutRoleInput = {
   name: string
   email: string
   password: string
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
@@ -624,6 +652,7 @@ export type tb_userScalarWhereInput = {
   email?: Prisma.StringFilter<"tb_user"> | string
   password?: Prisma.StringFilter<"tb_user"> | string
   roleId?: Prisma.IntFilter<"tb_user"> | number
+  status?: Prisma.EnumUserStatusFilter<"tb_user"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
 }
@@ -632,6 +661,7 @@ export type tb_userCreateWithoutRequestsInput = {
   name: string
   email: string
   password: string
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
@@ -646,6 +676,7 @@ export type tb_userUncheckedCreateWithoutRequestsInput = {
   email: string
   password: string
   roleId: number
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
@@ -673,6 +704,7 @@ export type tb_userUpdateWithoutRequestsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
@@ -687,6 +719,7 @@ export type tb_userUncheckedUpdateWithoutRequestsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -698,6 +731,7 @@ export type tb_userCreateWithoutAssignmentsInput = {
   name: string
   email: string
   password: string
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
@@ -712,6 +746,7 @@ export type tb_userUncheckedCreateWithoutAssignmentsInput = {
   email: string
   password: string
   roleId: number
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
@@ -739,6 +774,7 @@ export type tb_userUpdateWithoutAssignmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
@@ -753,6 +789,7 @@ export type tb_userUncheckedUpdateWithoutAssignmentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
@@ -764,6 +801,7 @@ export type tb_userCreateWithoutAssetLogsAsActorInput = {
   name: string
   email: string
   password: string
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
@@ -778,6 +816,7 @@ export type tb_userUncheckedCreateWithoutAssetLogsAsActorInput = {
   email: string
   password: string
   roleId: number
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
@@ -794,6 +833,7 @@ export type tb_userCreateWithoutAssetLogsAsTargetInput = {
   name: string
   email: string
   password: string
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
@@ -808,6 +848,7 @@ export type tb_userUncheckedCreateWithoutAssetLogsAsTargetInput = {
   email: string
   password: string
   roleId: number
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
@@ -835,6 +876,7 @@ export type tb_userUpdateWithoutAssetLogsAsActorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
@@ -849,6 +891,7 @@ export type tb_userUncheckedUpdateWithoutAssetLogsAsActorInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
@@ -871,6 +914,7 @@ export type tb_userUpdateWithoutAssetLogsAsTargetInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
@@ -885,6 +929,7 @@ export type tb_userUncheckedUpdateWithoutAssetLogsAsTargetInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
@@ -897,6 +942,7 @@ export type tb_userCreateManyRoleInput = {
   name: string
   email: string
   password: string
+  status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -905,6 +951,7 @@ export type tb_userUpdateWithoutRoleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
@@ -918,6 +965,7 @@ export type tb_userUncheckedUpdateWithoutRoleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
@@ -931,6 +979,7 @@ export type tb_userUncheckedUpdateManyWithoutRoleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -999,6 +1048,7 @@ export type tb_userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   email?: boolean
   password?: boolean
   roleId?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   role?: boolean | Prisma.tb_roleDefaultArgs<ExtArgs>
@@ -1015,6 +1065,7 @@ export type tb_userSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   email?: boolean
   password?: boolean
   roleId?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   role?: boolean | Prisma.tb_roleDefaultArgs<ExtArgs>
@@ -1026,6 +1077,7 @@ export type tb_userSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   email?: boolean
   password?: boolean
   roleId?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   role?: boolean | Prisma.tb_roleDefaultArgs<ExtArgs>
@@ -1037,11 +1089,12 @@ export type tb_userSelectScalar = {
   email?: boolean
   password?: boolean
   roleId?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type tb_userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "roleId" | "createdAt" | "updatedAt", ExtArgs["result"]["tb_user"]>
+export type tb_userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "roleId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["tb_user"]>
 export type tb_userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.tb_roleDefaultArgs<ExtArgs>
   requests?: boolean | Prisma.tb_user$requestsArgs<ExtArgs>
@@ -1072,6 +1125,7 @@ export type $tb_userPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     email: string
     password: string
     roleId: number
+    status: $Enums.UserStatus
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["tb_user"]>
@@ -1507,6 +1561,7 @@ export interface tb_userFieldRefs {
   readonly email: Prisma.FieldRef<"tb_user", 'String'>
   readonly password: Prisma.FieldRef<"tb_user", 'String'>
   readonly roleId: Prisma.FieldRef<"tb_user", 'Int'>
+  readonly status: Prisma.FieldRef<"tb_user", 'UserStatus'>
   readonly createdAt: Prisma.FieldRef<"tb_user", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"tb_user", 'DateTime'>
 }

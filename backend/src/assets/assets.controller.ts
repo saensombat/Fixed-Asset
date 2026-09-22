@@ -1,4 +1,45 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get, Post, Put, Body, Param } from '@nestjs/common';
+import { AssetsService } from './assets.service';
+import { CreateAssetDto } from './dto/create-assets.dto/create-assets.dto';
+import { tb_asset } from 'src/generated/prisma/client';
+import { UpdateAssetDto } from './dto/update-assets.dto/update-assets.dto';
+import { promises } from 'dns';
+
 
 @Controller('assets')
-export class AssetsController {}
+export class AssetsController {
+    constructor(private readonly assetsService : AssetsService){}
+
+    @Get()
+    getAsset(){
+        return this.assetsService.getAsset();
+    }
+
+    @Post('createAsset')
+    createAsset(@Body() createAssetDto : CreateAssetDto): Promise<tb_asset>{
+
+        const newAsset = this.assetsService.createAsset(createAssetDto);
+
+        return newAsset;
+    }
+
+    @Put('updateAsset/:id')
+    updateAsset(@Param('id') id : string, @Body() updateAssetDto : UpdateAssetDto){
+
+        console.log('PUT request to /assets/edit');
+        const updateAsset = this.assetsService.updateAsset({
+            id: Number(id),
+            data: updateAssetDto,
+        });
+
+        return updateAsset;
+    }
+
+    @Put('delete/:id')
+    deleteAsset(@Param('id') id : string){
+
+        console.log('PUT request to /assets/delete');
+
+    }
+
+}

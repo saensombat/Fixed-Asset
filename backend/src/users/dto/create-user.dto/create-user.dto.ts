@@ -1,4 +1,5 @@
-import { IsEmail, IsInt, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsInt, IsNotEmpty, IsString, MinLength, IsEnum } from 'class-validator';
+import { UserStatus } from 'src/generated/prisma/client';
 
 export class CreateUserDto {
     @IsString()
@@ -12,6 +13,10 @@ export class CreateUserDto {
     @IsString()
     @MinLength(6)
     password!: string;
+
+    @IsNotEmpty()
+    @IsEnum(UserStatus)
+    status!: UserStatus;
 
     @IsInt()
     roleId!: number;

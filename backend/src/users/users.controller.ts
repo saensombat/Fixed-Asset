@@ -1,23 +1,59 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Put, Param, Body } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto/create-user.dto';
-import { tb_user } from '@prisma/client';
+import { tb_user } from '../generated/prisma/client';
+import { UpdateUserDto } from './dto/update-user.dto/update-user.dto';
 
 @Controller('users')
 export class UsersController {
 
     constructor(private readonly usersService: UsersService) { }
 
-    @Get('/')
-    getUsers(): string {
+    //#region GetUser All
+    @Get()
+    getUsers() {
+
+        console.log('Get users request to /');
         return this.usersService.getUsers();
     }
+    //#endregion
 
+    //#region Create New User
     @Post('/createUser')
-    async createUser( @Body() createUserDto: CreateUserDto ): Promise<tb_user> {
+    createUser(@Body() createUserDto: CreateUserDto): Promise<tb_user> {
 
-        const newUser = await this.usersService.createUser(createUserDto);
+        console.log('Post request to /users/createUser');
+        const newUser = this.usersService.createUser(createUserDto);
 
         return newUser;
     }
+    //#endregion
+
+    //#region Update|Edit User
+    @Put('editUser/:id')
+    editUser(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+
+        console.log('PUT request to /users/editUser');
+        const updateUser = this.usersService.updateUser({
+            id: Number(id),
+            data: updateUserDto
+        });
+
+        return updateUser;
+    }
+    //#endregion
+
+    //#region Delete User by ID
+    @Put('deleteUser/:id')
+    deleteUser(@Param('id') id: number) {
+
+        console.log('PUT request to /users/deleteUser');
+        const deleteUser = this.usersService.deleteUser({
+            id: Number(id)
+        });
+
+        return deleteUser;
+
+    }
+    //#endregion
 }

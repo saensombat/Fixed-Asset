@@ -5,8 +5,8 @@ import { RolesModule } from './roles/roles.module';
 import { AssetsModule } from './assets/assets.module';
 import { UsersController } from './users/users.controller';
 import { UsersModule } from './users/users.module';
-import { StatusesService } from './statuses/statuses.service';
-import { StatusesModule } from './statuses/statuses.module';
+import { AssetStatusService } from './assetStatus/assetStatus.service';
+import { StatusesModule } from './assetStatus/assetStatus.module';
 import { RequestsController } from './requests/requests.controller';
 import { RequestsModule } from './requests/requests.module';
 import { AssetAssignmentsService } from './asset-assignments/asset-assignments.service';
@@ -18,6 +18,6 @@ import { PrismaModule } from 'prisma/prisma.module';
 @Module({
   imports: [RolesModule, AssetsModule, UsersModule, StatusesModule, RequestsModule, AssetAssignmentsModule, AssetLogsModule, PrismaModule],
   controllers: [AppController, RequestsController, AssetLogsController],
-  providers: [AppService, StatusesService, AssetAssignmentsService],
+  providers: [AppService, AssetStatusService, AssetAssignmentsService],
 })
 export class AppModule { }

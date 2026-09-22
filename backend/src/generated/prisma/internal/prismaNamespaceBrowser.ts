@@ -82,6 +82,7 @@ export const Tb_userScalarFieldEnum = {
   email: 'email',
   password: 'password',
   roleId: 'roleId',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

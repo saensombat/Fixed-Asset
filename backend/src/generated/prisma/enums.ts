@@ -33,3 +33,22 @@ export const AssetLogAction = {
 } as const
 
 export type AssetLogAction = (typeof AssetLogAction)[keyof typeof AssetLogAction]
+
+
+export const AssetStatus = {
+  AVAILABLE: 'AVAILABLE',
+  IN_USE: 'IN_USE',
+  REPAIR: 'REPAIR',
+  LOST: 'LOST',
+  RETIRED: 'RETIRED'
+} as const
+
+export type AssetStatus = (typeof AssetStatus)[keyof typeof AssetStatus]
+
+
+export const UserStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus]
