@@ -2,7 +2,7 @@
 System Asset
     1. Get Fixed-Asset              [X]
     2. Create Fixed-Asset           [X]
-    3. Update/Edit Fixed-Asset      []
+    3. Update/Edit Fixed-Asset      [X]
     4. Delete Fixed-Asset           []
 
 System User
@@ -16,6 +16,12 @@ System Role
     2. Create Role                  [X]
     3. Update/Edit Role             [X]
     4. Delete Role                  [X]
+
+System Asset-Status
+    1. Get Asset-Status                     [X]
+    2. Create Asset-Status                  [X]
+    3. Update/Edit Asset-Status             [X]
+    4. Delete Asset-Status                  [X]
 
 
 //REVIEW - Check List enum

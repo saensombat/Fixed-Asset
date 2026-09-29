@@ -11,7 +11,7 @@
 export type * from './models/tb_user.js'
 export type * from './models/tb_role.js'
 export type * from './models/tb_asset.js'
-export type * from './models/tb_status.js'
+export type * from './models/tb_asset_status.js'
 export type * from './models/tb_request.js'
 export type * from './models/tb_asset_assignment.js'
 export type * from './models/tb_asset_log.js'

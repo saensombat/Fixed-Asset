@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { AssetStatusController } from './assetStatus.controller';
-import { AssetStatusService } from './assetStatus.service';
+import { AssetStatusController } from './asset-status.controller';
+import { AssetStatusService } from './asset-status.service';
 
 @Module({
   controllers: [AssetStatusController],

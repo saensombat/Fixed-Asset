@@ -15,31 +15,36 @@ export class AssetsController {
         return this.assetsService.getAsset();
     }
 
-    @Post('createAsset')
+    @Post('create-asset')
     createAsset(@Body() createAssetDto : CreateAssetDto): Promise<tb_asset>{
 
-        const newAsset = this.assetsService.createAsset(createAssetDto);
+        const new_Asset = this.assetsService.createAsset(createAssetDto);
 
-        return newAsset;
+        return new_Asset;
     }
 
-    @Put('updateAsset/:id')
+    @Put('update-asset/:id')
     updateAsset(@Param('id') id : string, @Body() updateAssetDto : UpdateAssetDto){
 
         console.log('PUT request to /assets/edit');
-        const updateAsset = this.assetsService.updateAsset({
+        const update_Asset = this.assetsService.updateAsset({
             id: Number(id),
             data: updateAssetDto,
         });
 
-        return updateAsset;
+        return update_Asset;
     }
 
-    @Put('delete/:id')
-    deleteAsset(@Param('id') id : string){
+    @Put('delete-asset/:id')
+    deleteAsset(@Param('id') id : string, @Body() updateAssetDto : UpdateAssetDto){
 
         console.log('PUT request to /assets/delete');
+        const delete_Asset = this.assetsService.deleteAsset({
+            id: Number(id),
+            data: updateAssetDto,
+        });
 
+        return delete_Asset;
     }
 
 }

@@ -1,6 +1,6 @@
 import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
-export class CreateStatusDto {
+export class CreateAssetStatusDto {
     @IsString()
     @IsNotEmpty()
     name!: string;

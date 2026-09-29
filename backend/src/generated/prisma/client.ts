@@ -55,10 +55,10 @@ export type tb_role = Prisma.tb_roleModel
  */
 export type tb_asset = Prisma.tb_assetModel
 /**
- * Model tb_status
+ * Model tb_asset_status
  * 
  */
-export type tb_status = Prisma.tb_statusModel
+export type tb_asset_status = Prisma.tb_asset_statusModel
 /**
  * Model tb_request
  * 

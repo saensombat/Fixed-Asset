@@ -400,7 +400,7 @@ export const ModelName = {
   tb_user: 'tb_user',
   tb_role: 'tb_role',
   tb_asset: 'tb_asset',
-  tb_status: 'tb_status',
+  tb_asset_status: 'tb_asset_status',
   tb_request: 'tb_request',
   tb_asset_assignment: 'tb_asset_assignment',
   tb_asset_log: 'tb_asset_log'
@@ -419,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tb_user" | "tb_role" | "tb_asset" | "tb_status" | "tb_request" | "tb_asset_assignment" | "tb_asset_log"
+    modelProps: "tb_user" | "tb_role" | "tb_asset" | "tb_asset_status" | "tb_request" | "tb_asset_assignment" | "tb_asset_log"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -645,77 +645,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    tb_status: {
-      payload: Prisma.$tb_statusPayload<ExtArgs>
-      fields: Prisma.tb_statusFieldRefs
+    tb_asset_status: {
+      payload: Prisma.$tb_asset_statusPayload<ExtArgs>
+      fields: Prisma.tb_asset_statusFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.tb_statusFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload> | null
+          args: Prisma.tb_asset_statusFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.tb_statusFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>
+          args: Prisma.tb_asset_statusFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>
         }
         findFirst: {
-          args: Prisma.tb_statusFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload> | null
+          args: Prisma.tb_asset_statusFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.tb_statusFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>
+          args: Prisma.tb_asset_statusFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>
         }
         findMany: {
-          args: Prisma.tb_statusFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>[]
+          args: Prisma.tb_asset_statusFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>[]
         }
         create: {
-          args: Prisma.tb_statusCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>
+          args: Prisma.tb_asset_statusCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>
         }
         createMany: {
-          args: Prisma.tb_statusCreateManyArgs<ExtArgs>
+          args: Prisma.tb_asset_statusCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.tb_statusCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>[]
+          args: Prisma.tb_asset_statusCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>[]
         }
         delete: {
-          args: Prisma.tb_statusDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>
+          args: Prisma.tb_asset_statusDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>
         }
         update: {
-          args: Prisma.tb_statusUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>
+          args: Prisma.tb_asset_statusUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>
         }
         deleteMany: {
-          args: Prisma.tb_statusDeleteManyArgs<ExtArgs>
+          args: Prisma.tb_asset_statusDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.tb_statusUpdateManyArgs<ExtArgs>
+          args: Prisma.tb_asset_statusUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.tb_statusUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>[]
+          args: Prisma.tb_asset_statusUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>[]
         }
         upsert: {
-          args: Prisma.tb_statusUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_statusPayload>
+          args: Prisma.tb_asset_statusUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_asset_statusPayload>
         }
         aggregate: {
-          args: Prisma.Tb_statusAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTb_status>
+          args: Prisma.Tb_asset_statusAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTb_asset_status>
         }
         groupBy: {
-          args: Prisma.tb_statusGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Tb_statusGroupByOutputType>[]
+          args: Prisma.tb_asset_statusGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tb_asset_statusGroupByOutputType>[]
         }
         count: {
-          args: Prisma.tb_statusCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Tb_statusCountAggregateOutputType> | number
+          args: Prisma.tb_asset_statusCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tb_asset_statusCountAggregateOutputType> | number
         }
       }
     }
@@ -1027,7 +1027,7 @@ export const Tb_assetScalarFieldEnum = {
 export type Tb_assetScalarFieldEnum = (typeof Tb_assetScalarFieldEnum)[keyof typeof Tb_assetScalarFieldEnum]
 
 
-export const Tb_statusScalarFieldEnum = {
+export const Tb_asset_statusScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
@@ -1035,7 +1035,7 @@ export const Tb_statusScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type Tb_statusScalarFieldEnum = (typeof Tb_statusScalarFieldEnum)[keyof typeof Tb_statusScalarFieldEnum]
+export type Tb_asset_statusScalarFieldEnum = (typeof Tb_asset_statusScalarFieldEnum)[keyof typeof Tb_asset_statusScalarFieldEnum]
 
 
 export const Tb_requestScalarFieldEnum = {
@@ -1370,7 +1370,7 @@ export type GlobalOmitConfig = {
   tb_user?: Prisma.tb_userOmit
   tb_role?: Prisma.tb_roleOmit
   tb_asset?: Prisma.tb_assetOmit
-  tb_status?: Prisma.tb_statusOmit
+  tb_asset_status?: Prisma.tb_asset_statusOmit
   tb_request?: Prisma.tb_requestOmit
   tb_asset_assignment?: Prisma.tb_asset_assignmentOmit
   tb_asset_log?: Prisma.tb_asset_logOmit

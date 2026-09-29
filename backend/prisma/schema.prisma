@@ -75,7 +75,7 @@ model tb_asset {
     createdAt       DateTime               @default(now())
     updatedAt       DateTime               @updatedAt
 
-    status          tb_status              @relation(fields: [statusId], references: [id])
+    status          tb_asset_status              @relation(fields: [statusId], references: [id])
     requests        tb_request[]
     assignments     tb_asset_assignment[]
     logs            tb_asset_log[]
@@ -86,7 +86,7 @@ model tb_asset {
 // ASSET STATUS
 // =========================
 
-model tb_status {
+model tb_asset_status {
     id          Int          @id @default(autoincrement())
     name        String       @unique
     description String?

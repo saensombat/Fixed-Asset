@@ -50,10 +50,28 @@ export class AssetsService {
                 id: params.id
             },
             data: {
-
+                
             }
         })
 
         return data_AssetUpdate;
+    };
+
+    async deleteAsset(params: {
+        id: number
+        data: UpdateAssetDto
+    }): Promise<tb_asset>{
+        
+        const delete_Asset = this.prismaService.tb_asset.update({
+            where: {
+                id: params.id,
+            },
+            data:{
+
+            }
+        })
+
+        return delete_Asset;
     }
+
 }

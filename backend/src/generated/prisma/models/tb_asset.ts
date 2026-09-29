@@ -312,7 +312,7 @@ export type tb_assetWhereInput = {
   imageUrl?: Prisma.StringNullableFilter<"tb_asset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"tb_asset"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"tb_asset"> | Date | string
-  status?: Prisma.XOR<Prisma.Tb_statusScalarRelationFilter, Prisma.tb_statusWhereInput>
+  status?: Prisma.XOR<Prisma.Tb_asset_statusScalarRelationFilter, Prisma.tb_asset_statusWhereInput>
   requests?: Prisma.Tb_requestListRelationFilter
   assignments?: Prisma.Tb_asset_assignmentListRelationFilter
   logs?: Prisma.Tb_asset_logListRelationFilter
@@ -335,7 +335,7 @@ export type tb_assetOrderByWithRelationInput = {
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  status?: Prisma.tb_statusOrderByWithRelationInput
+  status?: Prisma.tb_asset_statusOrderByWithRelationInput
   requests?: Prisma.tb_requestOrderByRelationAggregateInput
   assignments?: Prisma.tb_asset_assignmentOrderByRelationAggregateInput
   logs?: Prisma.tb_asset_logOrderByRelationAggregateInput
@@ -361,7 +361,7 @@ export type tb_assetWhereUniqueInput = Prisma.AtLeast<{
   imageUrl?: Prisma.StringNullableFilter<"tb_asset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"tb_asset"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"tb_asset"> | Date | string
-  status?: Prisma.XOR<Prisma.Tb_statusScalarRelationFilter, Prisma.tb_statusWhereInput>
+  status?: Prisma.XOR<Prisma.Tb_asset_statusScalarRelationFilter, Prisma.tb_asset_statusWhereInput>
   requests?: Prisma.Tb_requestListRelationFilter
   assignments?: Prisma.Tb_asset_assignmentListRelationFilter
   logs?: Prisma.Tb_asset_logListRelationFilter
@@ -428,7 +428,7 @@ export type tb_assetCreateInput = {
   imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  status: Prisma.tb_statusCreateNestedOneWithoutAssetsInput
+  status: Prisma.tb_asset_statusCreateNestedOneWithoutAssetsInput
   requests?: Prisma.tb_requestCreateNestedManyWithoutAssetInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssetInput
   logs?: Prisma.tb_asset_logCreateNestedManyWithoutAssetInput
@@ -471,7 +471,7 @@ export type tb_assetUpdateInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.tb_statusUpdateOneRequiredWithoutAssetsNestedInput
+  status?: Prisma.tb_asset_statusUpdateOneRequiredWithoutAssetsNestedInput
   requests?: Prisma.tb_requestUpdateManyWithoutAssetNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutAssetNestedInput
   logs?: Prisma.tb_asset_logUpdateManyWithoutAssetNestedInput
@@ -838,7 +838,7 @@ export type tb_assetCreateWithoutRequestsInput = {
   imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  status: Prisma.tb_statusCreateNestedOneWithoutAssetsInput
+  status: Prisma.tb_asset_statusCreateNestedOneWithoutAssetsInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssetInput
   logs?: Prisma.tb_asset_logCreateNestedManyWithoutAssetInput
 }
@@ -895,7 +895,7 @@ export type tb_assetUpdateWithoutRequestsInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.tb_statusUpdateOneRequiredWithoutAssetsNestedInput
+  status?: Prisma.tb_asset_statusUpdateOneRequiredWithoutAssetsNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutAssetNestedInput
   logs?: Prisma.tb_asset_logUpdateManyWithoutAssetNestedInput
 }
@@ -936,7 +936,7 @@ export type tb_assetCreateWithoutAssignmentsInput = {
   imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  status: Prisma.tb_statusCreateNestedOneWithoutAssetsInput
+  status: Prisma.tb_asset_statusCreateNestedOneWithoutAssetsInput
   requests?: Prisma.tb_requestCreateNestedManyWithoutAssetInput
   logs?: Prisma.tb_asset_logCreateNestedManyWithoutAssetInput
 }
@@ -993,7 +993,7 @@ export type tb_assetUpdateWithoutAssignmentsInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.tb_statusUpdateOneRequiredWithoutAssetsNestedInput
+  status?: Prisma.tb_asset_statusUpdateOneRequiredWithoutAssetsNestedInput
   requests?: Prisma.tb_requestUpdateManyWithoutAssetNestedInput
   logs?: Prisma.tb_asset_logUpdateManyWithoutAssetNestedInput
 }
@@ -1034,7 +1034,7 @@ export type tb_assetCreateWithoutLogsInput = {
   imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  status: Prisma.tb_statusCreateNestedOneWithoutAssetsInput
+  status: Prisma.tb_asset_statusCreateNestedOneWithoutAssetsInput
   requests?: Prisma.tb_requestCreateNestedManyWithoutAssetInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssetInput
 }
@@ -1091,7 +1091,7 @@ export type tb_assetUpdateWithoutLogsInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.tb_statusUpdateOneRequiredWithoutAssetsNestedInput
+  status?: Prisma.tb_asset_statusUpdateOneRequiredWithoutAssetsNestedInput
   requests?: Prisma.tb_requestUpdateManyWithoutAssetNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutAssetNestedInput
 }
@@ -1260,7 +1260,7 @@ export type tb_assetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   imageUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  status?: boolean | Prisma.tb_statusDefaultArgs<ExtArgs>
+  status?: boolean | Prisma.tb_asset_statusDefaultArgs<ExtArgs>
   requests?: boolean | Prisma.tb_asset$requestsArgs<ExtArgs>
   assignments?: boolean | Prisma.tb_asset$assignmentsArgs<ExtArgs>
   logs?: boolean | Prisma.tb_asset$logsArgs<ExtArgs>
@@ -1284,7 +1284,7 @@ export type tb_assetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   imageUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  status?: boolean | Prisma.tb_statusDefaultArgs<ExtArgs>
+  status?: boolean | Prisma.tb_asset_statusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tb_asset"]>
 
 export type tb_assetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1304,7 +1304,7 @@ export type tb_assetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   imageUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  status?: boolean | Prisma.tb_statusDefaultArgs<ExtArgs>
+  status?: boolean | Prisma.tb_asset_statusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tb_asset"]>
 
 export type tb_assetSelectScalar = {
@@ -1328,23 +1328,23 @@ export type tb_assetSelectScalar = {
 
 export type tb_assetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assetCode" | "name" | "category" | "brand" | "model" | "serialNumber" | "statusId" | "purchaseDate" | "purchasePrice" | "warrantyUntil" | "location" | "description" | "imageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["tb_asset"]>
 export type tb_assetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  status?: boolean | Prisma.tb_statusDefaultArgs<ExtArgs>
+  status?: boolean | Prisma.tb_asset_statusDefaultArgs<ExtArgs>
   requests?: boolean | Prisma.tb_asset$requestsArgs<ExtArgs>
   assignments?: boolean | Prisma.tb_asset$assignmentsArgs<ExtArgs>
   logs?: boolean | Prisma.tb_asset$logsArgs<ExtArgs>
   _count?: boolean | Prisma.Tb_assetCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type tb_assetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  status?: boolean | Prisma.tb_statusDefaultArgs<ExtArgs>
+  status?: boolean | Prisma.tb_asset_statusDefaultArgs<ExtArgs>
 }
 export type tb_assetIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  status?: boolean | Prisma.tb_statusDefaultArgs<ExtArgs>
+  status?: boolean | Prisma.tb_asset_statusDefaultArgs<ExtArgs>
 }
 
 export type $tb_assetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tb_asset"
   objects: {
-    status: Prisma.$tb_statusPayload<ExtArgs>
+    status: Prisma.$tb_asset_statusPayload<ExtArgs>
     requests: Prisma.$tb_requestPayload<ExtArgs>[]
     assignments: Prisma.$tb_asset_assignmentPayload<ExtArgs>[]
     logs: Prisma.$tb_asset_logPayload<ExtArgs>[]
@@ -1760,7 +1760,7 @@ readonly fields: tb_assetFieldRefs;
  */
 export interface Prisma__tb_assetClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  status<T extends Prisma.tb_statusDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_statusDefaultArgs<ExtArgs>>): Prisma.Prisma__tb_statusClient<runtime.Types.Result.GetResult<Prisma.$tb_statusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  status<T extends Prisma.tb_asset_statusDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_asset_statusDefaultArgs<ExtArgs>>): Prisma.Prisma__tb_asset_statusClient<runtime.Types.Result.GetResult<Prisma.$tb_asset_statusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   requests<T extends Prisma.tb_asset$requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_asset$requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_requestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignments<T extends Prisma.tb_asset$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_asset$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_asset_assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   logs<T extends Prisma.tb_asset$logsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_asset$logsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_asset_logPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
