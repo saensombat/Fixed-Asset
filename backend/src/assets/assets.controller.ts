@@ -44,10 +44,8 @@ export class AssetsController {
 
         console.log('PUT request to /assets/delete-asset');
         const delete_Asset = this.assetsService.deleteAsset({
-            id: Number(id),
-            data: updateAssetDto,
+            id: Number(id)
         });
-
         return delete_Asset;
     }
 

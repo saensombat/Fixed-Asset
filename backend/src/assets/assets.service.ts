@@ -1,6 +1,10 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import { PrismaService } from 'prisma/prisma.service';
+<<<<<<< HEAD
 import { Prisma, tb_asset } from 'src/generated/prisma/client';
+=======
+import { AssetStatus, tb_asset } from 'src/generated/prisma/client';
+>>>>>>> 3bf4fbd00d8bc88ee58b6061c0c720144d26f847
 import { CreateAssetDto } from './dto/create-assets.dto/create-assets.dto';
 import { UpdateAssetDto } from './dto/update-assets.dto/update-assets.dto';
 
@@ -53,7 +57,11 @@ export class AssetsService {
                 id: params.id
             },
             data: params.data
+<<<<<<< HEAD
         })
+=======
+        });
+>>>>>>> 3bf4fbd00d8bc88ee58b6061c0c720144d26f847
 
         return data_AssetUpdate;
     };
