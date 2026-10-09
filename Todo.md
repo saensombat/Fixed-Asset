@@ -3,7 +3,7 @@ System Asset
     1. Get Fixed-Asset              [X]
     2. Create Fixed-Asset           [X]
     3. Update/Edit Fixed-Asset      [X]
-    4. Delete Fixed-Asset           []
+    4. Delete Fixed-Asset           [X]
 
 System User
     1. Get User                     [X]

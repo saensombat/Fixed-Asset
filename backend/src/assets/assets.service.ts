@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { PrismaService } from 'prisma/prisma.service';
-import { tb_asset } from 'src/generated/prisma/client';
+import { Prisma, tb_asset } from 'src/generated/prisma/client';
 import { CreateAssetDto } from './dto/create-assets.dto/create-assets.dto';
 import { UpdateAssetDto } from './dto/update-assets.dto/update-assets.dto';
 
@@ -16,42 +16,43 @@ export class AssetsService {
         return findAsset;
     }
 
-    //TODO - ทดสอบการสร้าง Assets และทำการสร้างระบบ CRUD ให้แล้วเสร็จ
-    async createAsset(createAssetDto : CreateAssetDto): Promise<tb_asset>{
+    async createAsset(createAssetDto: CreateAssetDto): Promise<tb_asset> {
 
-        const newAsset = await this.prismaService.tb_asset.create({
-            data: {
-                    assetCode: createAssetDto.assetCode,
-                    name: createAssetDto.name,
-                    category: createAssetDto.category,
-                    brand: createAssetDto.brand,
-                    model: createAssetDto.model,
-                    serialNumber: createAssetDto.serialNumber,
-                    statusId: createAssetDto.statusId,
-                    purchaseDate: createAssetDto.purchaseDate,
-                    purchasePrice: createAssetDto.purchasePrice,
-                    warrantyUntil: createAssetDto.warrantyUntil,
-                    location: createAssetDto.location,
-                    description: createAssetDto.description,
-                    imageUrl: createAssetDto.imageUrl
-            },
-        });
+        //NOTE - เรียนรู้เกี่ยวกับ PrismaClientKnownRequestError และการจัดการข้อผิดพลาดที่เกิดขึ้นเมื่อมีการละเมิดข้อจำกัดของฐานข้อมูล เช่น การสร้าง asset ที่มี assetCode ซ้ำกัน
+        try {
+            const newAsset = await this.prismaService.tb_asset.create({
+                data: createAssetDto
+            });
 
-        return newAsset;
-    };
+            return newAsset;
+        }
+        catch (error) {
+
+            if (
+                error instanceof Prisma.PrismaClientKnownRequestError &&
+                error.code === 'P2002'
+            ) {
+                throw new ConflictException(
+                    'Asset code already exists',
+                );
+            }
+
+            throw error;
+        }
+    }
 
     async updateAsset(params: {
         id: number,
         data: UpdateAssetDto
-    }): Promise<tb_asset>{
-        
+    }): Promise<tb_asset> {
+
+        console.log('Update Asset Service called with params:', params);
+
         const data_AssetUpdate = await this.prismaService.tb_asset.update({
             where: {
                 id: params.id
             },
-            data: {
-                
-            }
+            data: params.data
         })
 
         return data_AssetUpdate;
@@ -60,14 +61,14 @@ export class AssetsService {
     async deleteAsset(params: {
         id: number
         data: UpdateAssetDto
-    }): Promise<tb_asset>{
-        
+    }): Promise<tb_asset> {
+
         const delete_Asset = this.prismaService.tb_asset.update({
             where: {
                 id: params.id,
             },
-            data:{
-
+            data: {
+                statusId: 5
             }
         })
 

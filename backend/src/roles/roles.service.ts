@@ -3,7 +3,6 @@ import { CreateRolesDto } from './dto/create-roles.dto/create-roles.dto';
 import { PrismaService } from 'prisma/prisma.service';
 import { tb_role } from 'src/generated/prisma/client';
 import { UpdateRolesDto } from './dto/update-roles.dto/update-roles.dto';
-import { retryWhen } from 'rxjs';
 
 
 @Injectable()
