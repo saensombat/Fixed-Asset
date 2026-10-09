@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'prisma/prisma.service';
-import { tb_asset } from 'src/generated/prisma/client';
+import { AssetStatus, tb_asset } from 'src/generated/prisma/client';
 import { CreateAssetDto } from './dto/create-assets.dto/create-assets.dto';
 import { UpdateAssetDto } from './dto/update-assets.dto/update-assets.dto';
 
@@ -49,27 +49,24 @@ export class AssetsService {
             where: {
                 id: params.id
             },
-            data: {
-                
-            }
-        })
+            data: params.data
+        });
 
         return data_AssetUpdate;
     };
 
     async deleteAsset(params: {
         id: number
-        data: UpdateAssetDto
     }): Promise<tb_asset>{
         
-        const delete_Asset = this.prismaService.tb_asset.update({
+        const delete_Asset = await this.prismaService.tb_asset.update({
             where: {
                 id: params.id,
             },
-            data:{
-
-            }
-        })
+            data: {
+                statusId: 5
+            },
+        });
 
         return delete_Asset;
     }
