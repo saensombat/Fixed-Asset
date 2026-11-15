@@ -3,12 +3,14 @@ import { RolesService } from './roles.service';
 import { CreateRolesDto } from './dto/create-roles.dto/create-roles.dto';
 import { tb_role } from '../generated/prisma/client';
 import { UpdateRolesDto } from './dto/update-roles.dto/update-roles.dto';
+import { Roles } from 'src/auth/decorators';
 
 @Controller('roles')
 export class RolesController {
     constructor(private readonly rolesService: RolesService) { }
 
     //#region GetRole All
+    @Roles('SUPER_ADMIN','ADMIN')
     @Get()
     getRoles() {
 
@@ -18,6 +20,7 @@ export class RolesController {
     //#endregion
 
     //#region Create Role
+    @Roles('SUPER_ADMIN','ADMIN')
     @Post('/createRole')
     createRole(@Body() createRoleDto: CreateRolesDto): Promise<tb_role> {
         
@@ -29,6 +32,7 @@ export class RolesController {
     //#endregion
 
     //#region Update|Edit Role by ID
+    @Roles('SUPER_ADMIN','ADMIN')
     @Put('updateRole/:id')
     updateRole(@Param('id') id: string, @Body() updateRolesDto: UpdateRolesDto) {
 
@@ -43,6 +47,7 @@ export class RolesController {
     //#endregion
 
     //#region Delete Role by ID
+    @Roles('SUPER_ADMIN','ADMIN')
     @Delete('deleteRole/:id')
     deleteRole(@Param('id') id: number) {
 

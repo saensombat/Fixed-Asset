@@ -14,9 +14,10 @@ import { AssetAssignmentsModule } from './asset-assignments/asset-assignments.mo
 import { AssetLogsController } from './asset-logs/asset-logs.controller';
 import { AssetLogsModule } from './asset-logs/asset-logs.module';
 import { PrismaModule } from 'prisma/prisma.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
-  imports: [RolesModule, AssetsModule, UsersModule, StatusesModule, RequestsModule, AssetAssignmentsModule, AssetLogsModule, PrismaModule],
+  imports: [RolesModule, AssetsModule, UsersModule, StatusesModule, RequestsModule, AssetAssignmentsModule, AssetLogsModule, PrismaModule, AuthModule],
   controllers: [AppController, RequestsController, AssetLogsController],
   providers: [AppService, AssetStatusService, AssetAssignmentsService],
 })

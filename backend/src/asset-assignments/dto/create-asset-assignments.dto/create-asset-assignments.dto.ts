@@ -1,11 +1,6 @@
-import { IsInt, IsNotEmpty } from 'class-validator';
+import { IsInt } from 'class-validator';
 
 export class CreateAssetAssignmentsDto {
-    @IsInt()
-    @IsNotEmpty()
-    userId!: number;
-
-    @IsInt()
-    @IsNotEmpty()
-    assetId!: number;
+    @IsInt() userId!: number;
+    @IsInt() assetId!: number;
 }

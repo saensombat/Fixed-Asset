@@ -20,11 +20,14 @@ export class AssetsService {
 
         //NOTE - เรียนรู้เกี่ยวกับ PrismaClientKnownRequestError และการจัดการข้อผิดพลาดที่เกิดขึ้นเมื่อมีการละเมิดข้อจำกัดของฐานข้อมูล เช่น การสร้าง asset ที่มี assetCode ซ้ำกัน
         try {
-            const newAsset = await this.prismaService.tb_asset.create({
+            
+            return await this.prismaService.tb_asset.create({
                 data: createAssetDto
             });
 
-            return newAsset;
+            
+
+
         }
         catch (error) {
 

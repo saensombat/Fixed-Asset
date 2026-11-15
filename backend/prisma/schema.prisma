@@ -12,195 +12,185 @@ datasource db {
 // =========================
 
 model tb_user {
-    id          Int                    @id @default(autoincrement())
-    name        String
-    email       String                 @unique
-    password    String
-    roleId      Int
-    status      UserStatus             @default(ACTIVE)
-    createdAt   DateTime               @default(now())
-    updatedAt   DateTime               @updatedAt
+  id        Int        @id @default(autoincrement())
+  name      String
+  email     String     @unique
+  password  String
+  roleId    Int
+  status    UserStatus @default(ACTIVE)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
 
-    role        tb_role                @relation(fields: [roleId], references: [id])
-    requests    tb_request[]
-    assignments tb_asset_assignment[]
+  role             tb_role               @relation(fields: [roleId], references: [id])
+  requests         tb_request[]
+  assignments      tb_asset_assignment[] @relation("AssignedTo")
+  assignmentsGiven tb_asset_assignment[] @relation("AssignedBy")
 
-    // Asset Log
-    assetLogsAsActor  tb_asset_log[] @relation("AssetLogActor")
-    assetLogsAsTarget tb_asset_log[] @relation("AssetLogTargetUser")
+  // Asset Log
+  assetLogsAsActor  tb_asset_log[] @relation("AssetLogActor")
+  assetLogsAsTarget tb_asset_log[] @relation("AssetLogTargetUser")
 }
-
 
 // =========================
 // ROLE
 // =========================
 
 model tb_role {
-    id          Int       @id @default(autoincrement())
-    name        String    @unique
-    description String?
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
 
-    users       tb_user[]
+  users tb_user[]
 
-    createdAt   DateTime  @default(now())
-    updatedAt   DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
-
 
 // =========================
 // ASSET
 // =========================
 
 model tb_asset {
-    id              Int                    @id @default(autoincrement())
-    assetCode       String                 @unique
-    name            String
-    category        String?
-    brand           String?
-    model           String?
-    serialNumber    String?                @unique
+  id           Int     @id @default(autoincrement())
+  assetCode    String  @unique
+  name         String
+  category     String?
+  brand        String?
+  model        String?
+  serialNumber String? @unique
 
-    statusId        Int
+  statusId Int
 
-    purchaseDate    DateTime?
-    purchasePrice   Decimal?               @db.Decimal(12, 2)
-    warrantyUntil   DateTime?
+  purchaseDate  DateTime?
+  purchasePrice Decimal?  @db.Decimal(12, 2)
+  warrantyUntil DateTime?
 
-    location        String?
-    description     String?
+  location    String?
+  description String?
 
-    // เก็บ URL / Path ของรูป Asset
-    imageUrl        String?
+  // เก็บ URL / Path ของรูป Asset
+  imageUrl String?
 
-    createdAt       DateTime               @default(now())
-    updatedAt       DateTime               @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    status          tb_asset_status              @relation(fields: [statusId], references: [id])
-    requests        tb_request[]
-    assignments     tb_asset_assignment[]
-    logs            tb_asset_log[]
+  status      tb_asset_status       @relation(fields: [statusId], references: [id])
+  requests    tb_request[]
+  assignments tb_asset_assignment[]
+  logs        tb_asset_log[]
 }
-
 
 // =========================
 // ASSET STATUS
 // =========================
 
 model tb_asset_status {
-    id          Int          @id @default(autoincrement())
-    name        String       @unique
-    description String?
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
 
-    assets      tb_asset[]
+  assets tb_asset[]
 
-    createdAt   DateTime     @default(now())
-    updatedAt   DateTime     @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
-
 
 // =========================
 // ASSET REQUEST
 // =========================
 
 model tb_request {
-    id          Int           @id @default(autoincrement())
-    userId      Int
-    assetId     Int
+  id      Int @id @default(autoincrement())
+  userId  Int
+  assetId Int
 
-    reason      String?
-    status      RequestStatus @default(PENDING)
+  reason String?
+  status RequestStatus @default(PENDING)
 
-    createdAt   DateTime      @default(now())
-    updatedAt   DateTime      @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    user        tb_user       @relation(fields: [userId], references: [id])
-    asset       tb_asset      @relation(fields: [assetId], references: [id])
+  user  tb_user  @relation(fields: [userId], references: [id])
+  asset tb_asset @relation(fields: [assetId], references: [id])
 }
-
 
 // =========================
 // ASSET ASSIGNMENT
 // =========================
 
 model tb_asset_assignment {
-    id          Int       @id @default(autoincrement())
-    assetId     Int
-    userId      Int
+  id           Int       @id @default(autoincrement())
+  userId       Int
+  assetId      Int
+  assignedById Int
+  assignedAt   DateTime  @default(now())
+  returnedAt   DateTime?
 
-    assignedAt  DateTime  @default(now())
-    returnedAt  DateTime?
+  user       tb_user  @relation("AssignedTo", fields: [userId], references: [id])
+  assignedBy   tb_user? @relation("AssignedBy", fields: [assignedById], references: [id])
+  asset      tb_asset @relation(fields: [assetId], references: [id])
 
-    asset       tb_asset  @relation(fields: [assetId], references: [id])
-    user        tb_user   @relation(fields: [userId], references: [id])
+  @@index([assetId])
+  @@index([userId])
 }
-
 
 // =========================
 // ASSET LOG
 // =========================
 
 model tb_asset_log {
-    id            Int            @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
-    assetId       Int
+  assetId Int
 
-    // คนที่ทำรายการ เช่น Admin
-    actorId       Int?
+  // คนที่ทำรายการ เช่น Admin
+  actorId Int?
 
-    // คนที่ได้รับ / ใช้งาน Asset
-    targetUserId  Int?
+  // คนที่ได้รับ / ใช้งาน Asset
+  targetUserId Int?
 
-    action        AssetLogAction
-    description   String?
+  action      AssetLogAction
+  description String?
 
-    createdAt     DateTime       @default(now())
+  createdAt DateTime @default(now())
 
-    asset         tb_asset       @relation(fields: [assetId], references: [id])
+  asset tb_asset @relation(fields: [assetId], references: [id])
 
-    actor         tb_user?       @relation( "AssetLogActor", fields: [actorId], references: [id] )
+  actor tb_user? @relation("AssetLogActor", fields: [actorId], references: [id])
 
-    targetUser    tb_user?       @relation( "AssetLogTargetUser", fields: [targetUserId], references: [id] )
+  targetUser tb_user? @relation("AssetLogTargetUser", fields: [targetUserId], references: [id])
 }
-
 
 // =========================
 // REQUEST STATUS
 // =========================
 
 enum RequestStatus {
-    PENDING
-    APPROVED
-    REJECTED
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
 }
-
 
 // =========================
 // ASSET LOG ACTION
 // =========================
 
 enum AssetLogAction {
-    CREATED
-    UPDATED
-    ASSIGNED
-    RETURNED
-    REQUESTED
-    APPROVED
-    REJECTED
-    REPAIR
-    LOST
-    FOUND
-    DISPOSED
-}
-
-enum AssetStatus {
-    AVAILABLE
-    IN_USE
-    REPAIR
-    LOST
-    RETIRED
+  CREATED
+  UPDATED
+  ASSIGNED
+  RETURNED
+  REQUESTED
+  APPROVED
+  REJECTED
+  REPAIR
+  LOST
+  FOUND
+  DISPOSED
 }
 
 enum UserStatus {
-    ACTIVE
-    INACTIVE
+  ACTIVE
+  INACTIVE
 }

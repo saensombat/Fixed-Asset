@@ -1053,8 +1053,9 @@ export type Tb_requestScalarFieldEnum = (typeof Tb_requestScalarFieldEnum)[keyof
 
 export const Tb_asset_assignmentScalarFieldEnum = {
   id: 'id',
-  assetId: 'assetId',
   userId: 'userId',
+  assetId: 'assetId',
+  assignedById: 'assignedById',
   assignedAt: 'assignedAt',
   returnedAt: 'returnedAt'
 } as const
