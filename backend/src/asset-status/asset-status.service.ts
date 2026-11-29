@@ -10,6 +10,7 @@ export class AssetStatusService {
 
     async getAssetStatus(): Promise<tb_asset_status[]> {
 
+        
         const find_Asset_Status = await this.prismaService.tb_asset_status.findMany();
 
         return find_Asset_Status;

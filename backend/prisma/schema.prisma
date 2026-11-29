@@ -22,13 +22,20 @@ model tb_user {
   updatedAt DateTime   @updatedAt
 
   role             tb_role               @relation(fields: [roleId], references: [id])
-  requests         tb_request[]
+  requests         tb_request[]          @relation("RequestOwner")
+  requestsApproved tb_request[]          @relation("RequestApprovedBy")
   assignments      tb_asset_assignment[] @relation("AssignedTo")
   assignmentsGiven tb_asset_assignment[] @relation("AssignedBy")
 
   // Asset Log
   assetLogsAsActor  tb_asset_log[] @relation("AssetLogActor")
   assetLogsAsTarget tb_asset_log[] @relation("AssetLogTargetUser")
+
+  // Asset ที่ user คนนี้สร้าง / แก้ไขล่าสุด
+  assetsCreated tb_asset[] @relation("AssetCreatedBy")
+  assetsUpdated tb_asset[] @relation("AssetUpdatedBy")
+
+  @@index([roleId])
 }
 
 // =========================
@@ -71,6 +78,10 @@ model tb_asset {
   // เก็บ URL / Path ของรูป Asset
   imageUrl String?
 
+  // ผู้สร้าง / ผู้แก้ไขล่าสุด (ว่างได้ เพราะ asset เดิมไม่มีข้อมูลนี้)
+  createdById Int?
+  updatedById Int?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -78,6 +89,13 @@ model tb_asset {
   requests    tb_request[]
   assignments tb_asset_assignment[]
   logs        tb_asset_log[]
+
+  createdBy tb_user? @relation("AssetCreatedBy", fields: [createdById], references: [id])
+  updatedBy tb_user? @relation("AssetUpdatedBy", fields: [updatedById], references: [id])
+
+  @@index([statusId])
+  @@index([createdById])
+  @@index([updatedById])
 }
 
 // =========================
@@ -107,11 +125,22 @@ model tb_request {
   reason String?
   status RequestStatus @default(PENDING)
 
+  // ผู้ตัดสินคำขอ (ว่างได้ตอนยัง PENDING)
+  approvedById Int?
+  decidedAt    DateTime?
+  decisionNote String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user  tb_user  @relation(fields: [userId], references: [id])
-  asset tb_asset @relation(fields: [assetId], references: [id])
+  user        tb_user               @relation("RequestOwner", fields: [userId], references: [id])
+  approvedBy  tb_user?              @relation("RequestApprovedBy", fields: [approvedById], references: [id])
+  asset       tb_asset              @relation(fields: [assetId], references: [id])
+  assignments tb_asset_assignment[]
+
+  @@index([userId])
+  @@index([assetId])
+  @@index([approvedById])
 }
 
 // =========================
@@ -123,15 +152,19 @@ model tb_asset_assignment {
   userId       Int
   assetId      Int
   assignedById Int
+  requestId    Int?
   assignedAt   DateTime  @default(now())
   returnedAt   DateTime?
 
-  user       tb_user  @relation("AssignedTo", fields: [userId], references: [id])
-  assignedBy   tb_user? @relation("AssignedBy", fields: [assignedById], references: [id])
-  asset      tb_asset @relation(fields: [assetId], references: [id])
+  user       tb_user     @relation("AssignedTo", fields: [userId], references: [id])
+  assignedBy tb_user     @relation("AssignedBy", fields: [assignedById], references: [id])
+  asset      tb_asset    @relation(fields: [assetId], references: [id])
+  request    tb_request? @relation(fields: [requestId], references: [id])
 
   @@index([assetId])
   @@index([userId])
+  @@index([assignedById])
+  @@index([requestId])
 }
 
 // =========================
@@ -152,6 +185,9 @@ model tb_asset_log {
   action      AssetLogAction
   description String?
 
+  // รายละเอียดว่าเปลี่ยนอะไร เช่น { "statusId": { "from": 1, "to": 2 } }
+  details Json?
+
   createdAt DateTime @default(now())
 
   asset tb_asset @relation(fields: [assetId], references: [id])
@@ -159,6 +195,10 @@ model tb_asset_log {
   actor tb_user? @relation("AssetLogActor", fields: [actorId], references: [id])
 
   targetUser tb_user? @relation("AssetLogTargetUser", fields: [targetUserId], references: [id])
+
+  @@index([assetId, createdAt])
+  @@index([actorId])
+  @@index([targetUserId])
 }
 
 // =========================
@@ -184,6 +224,7 @@ enum AssetLogAction {
   REQUESTED
   APPROVED
   REJECTED
+  CANCELLED
   REPAIR
   LOST
   FOUND

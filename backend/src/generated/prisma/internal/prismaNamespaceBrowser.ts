@@ -116,6 +116,8 @@ export const Tb_assetScalarFieldEnum = {
   location: 'location',
   description: 'description',
   imageUrl: 'imageUrl',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -140,6 +142,9 @@ export const Tb_requestScalarFieldEnum = {
   assetId: 'assetId',
   reason: 'reason',
   status: 'status',
+  approvedById: 'approvedById',
+  decidedAt: 'decidedAt',
+  decisionNote: 'decisionNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -152,6 +157,7 @@ export const Tb_asset_assignmentScalarFieldEnum = {
   userId: 'userId',
   assetId: 'assetId',
   assignedById: 'assignedById',
+  requestId: 'requestId',
   assignedAt: 'assignedAt',
   returnedAt: 'returnedAt'
 } as const
@@ -166,6 +172,7 @@ export const Tb_asset_logScalarFieldEnum = {
   targetUserId: 'targetUserId',
   action: 'action',
   description: 'description',
+  details: 'details',
   createdAt: 'createdAt'
 } as const
 
@@ -178,6 +185,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -194,4 +209,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

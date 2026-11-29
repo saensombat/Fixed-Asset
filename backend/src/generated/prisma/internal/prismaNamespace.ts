@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.10.0
- * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.10.0",
-  engine: "0edf323efd1d98336f3f0a68684b56f689b900d3"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 /**
@@ -1020,6 +1020,8 @@ export const Tb_assetScalarFieldEnum = {
   location: 'location',
   description: 'description',
   imageUrl: 'imageUrl',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1044,6 +1046,9 @@ export const Tb_requestScalarFieldEnum = {
   assetId: 'assetId',
   reason: 'reason',
   status: 'status',
+  approvedById: 'approvedById',
+  decidedAt: 'decidedAt',
+  decisionNote: 'decisionNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1056,6 +1061,7 @@ export const Tb_asset_assignmentScalarFieldEnum = {
   userId: 'userId',
   assetId: 'assetId',
   assignedById: 'assignedById',
+  requestId: 'requestId',
   assignedAt: 'assignedAt',
   returnedAt: 'returnedAt'
 } as const
@@ -1070,6 +1076,7 @@ export const Tb_asset_logScalarFieldEnum = {
   targetUserId: 'targetUserId',
   action: 'action',
   description: 'description',
+  details: 'details',
   createdAt: 'createdAt'
 } as const
 
@@ -1082,6 +1089,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1098,6 +1113,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1201,6 +1225,20 @@ export type EnumAssetLogActionFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'AssetLogAction[]'
  */
 export type ListEnumAssetLogActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssetLogAction[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 

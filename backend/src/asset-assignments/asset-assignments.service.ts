@@ -53,21 +53,31 @@ export class AssetAssignmentsService {
     // POST /asset-assignments
     async createAssetAssign(
         dto: CreateAssetAssignmentsDto,
-        assignedById: number, // มาจาก req.user.id ใน controller ไม่ใช่จาก body
+        actorId: number,
     ): Promise<tb_asset_assignment> {
         try {
+            //!SECTION ใช้ transaction เพื่อให้การสร้าง asset assignment และ log เป็น atomic operation
             return await this.prismaService.$transaction(async (tx) => {
+
+                //!SECTION ค้นหา User และ Asset ก่อน เพื่อให้ error อ่านง่าย และกันการ assign asset ที่ไม่สามารถ assign ได้
                 const user = await tx.tb_user.findFirst({
                     where: { id: dto.userId, status: UserStatus.ACTIVE },
                     select: { id: true },
                 });
+
+                //!SECTION ตรวจสอบว่า User มีอยู่และเป็น Active
                 if (!user) throw new NotFoundException('User not found or inactive');
 
+                //!SECTION ตรวจสอบว่า Asset มีอยู่และไม่อยู่ในสถานะที่ไม่สามารถ assign ได้
                 const asset = await tx.tb_asset.findUnique({
                     where: { id: dto.assetId },
                     include: { status: { select: { name: true } } },
                 });
+
+                //!SECTION ตรวจสอบว่า Asset มีอยู่และไม่อยู่ในสถานะที่ไม่สามารถ assign ได้
                 if (!asset) throw new NotFoundException('Asset not found');
+
+                //!SECTION ตรวจสอบว่า Asset ไม่อยู่ในสถานะที่ไม่สามารถ assign ได้
                 if (BLOCKED_ASSET_STATUSES.includes(asset.status.name)) {
                     throw new ConflictException(
                         `Asset cannot be assigned (status: ${asset.status.name})`,
@@ -79,28 +89,34 @@ export class AssetAssignmentsService {
                     where: { assetId: dto.assetId, returnedAt: null },
                     select: { id: true },
                 });
+
+                //!SECTION ตรวจสอบว่า Asset ไม่ได้ถูก assign อยู่แล้ว (returnedAt: null)
                 if (active) throw new ConflictException('Asset already assigned');
 
+                //!SECTION สร้าง Asset Assignment และ Log ใน Transaction เดียวกัน
                 const assignment = await tx.tb_asset_assignment.create({
                     data: {
                         userId: dto.userId,
                         assetId: dto.assetId,
-                        assignedById,
+                        assignedById: actorId,
                     },
                 });
 
+                //!SECTION สร้าง Log การ assign asset
                 await tx.tb_asset_log.create({
                     data: {
                         assetId: dto.assetId,
-                        actorId: assignedById,
+                        actorId: actorId,
                         targetUserId: dto.userId,
                         action: AssetLogAction.ASSIGNED,
                     },
                 });
 
+                //!SECTION คืนค่า assignment ที่สร้างขึ้น
                 return assignment;
             });
         } catch (e) {
+            //!SECTION ถ้า error เป็น KnownRequestError ของ Prisma ให้แปลงเป็น HTTP Exception ที่เหมาะสม
             this.rethrow(e, 'Failed to create asset assignment');
         }
     }

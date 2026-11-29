@@ -246,10 +246,13 @@ export type tb_userWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
   role?: Prisma.XOR<Prisma.Tb_roleScalarRelationFilter, Prisma.tb_roleWhereInput>
   requests?: Prisma.Tb_requestListRelationFilter
+  requestsApproved?: Prisma.Tb_requestListRelationFilter
   assignments?: Prisma.Tb_asset_assignmentListRelationFilter
   assignmentsGiven?: Prisma.Tb_asset_assignmentListRelationFilter
   assetLogsAsActor?: Prisma.Tb_asset_logListRelationFilter
   assetLogsAsTarget?: Prisma.Tb_asset_logListRelationFilter
+  assetsCreated?: Prisma.Tb_assetListRelationFilter
+  assetsUpdated?: Prisma.Tb_assetListRelationFilter
 }
 
 export type tb_userOrderByWithRelationInput = {
@@ -263,10 +266,13 @@ export type tb_userOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   role?: Prisma.tb_roleOrderByWithRelationInput
   requests?: Prisma.tb_requestOrderByRelationAggregateInput
+  requestsApproved?: Prisma.tb_requestOrderByRelationAggregateInput
   assignments?: Prisma.tb_asset_assignmentOrderByRelationAggregateInput
   assignmentsGiven?: Prisma.tb_asset_assignmentOrderByRelationAggregateInput
   assetLogsAsActor?: Prisma.tb_asset_logOrderByRelationAggregateInput
   assetLogsAsTarget?: Prisma.tb_asset_logOrderByRelationAggregateInput
+  assetsCreated?: Prisma.tb_assetOrderByRelationAggregateInput
+  assetsUpdated?: Prisma.tb_assetOrderByRelationAggregateInput
 }
 
 export type tb_userWhereUniqueInput = Prisma.AtLeast<{
@@ -283,10 +289,13 @@ export type tb_userWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
   role?: Prisma.XOR<Prisma.Tb_roleScalarRelationFilter, Prisma.tb_roleWhereInput>
   requests?: Prisma.Tb_requestListRelationFilter
+  requestsApproved?: Prisma.Tb_requestListRelationFilter
   assignments?: Prisma.Tb_asset_assignmentListRelationFilter
   assignmentsGiven?: Prisma.Tb_asset_assignmentListRelationFilter
   assetLogsAsActor?: Prisma.Tb_asset_logListRelationFilter
   assetLogsAsTarget?: Prisma.Tb_asset_logListRelationFilter
+  assetsCreated?: Prisma.Tb_assetListRelationFilter
+  assetsUpdated?: Prisma.Tb_assetListRelationFilter
 }, "id" | "email">
 
 export type tb_userOrderByWithAggregationInput = {
@@ -328,10 +337,13 @@ export type tb_userCreateInput = {
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
   requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userUncheckedCreateInput = {
@@ -344,10 +356,13 @@ export type tb_userUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userUpdateInput = {
@@ -359,10 +374,13 @@ export type tb_userUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
   requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUncheckedUpdateInput = {
@@ -375,10 +393,13 @@ export type tb_userUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userCreateManyInput = {
@@ -465,14 +486,14 @@ export type tb_userOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type Tb_userScalarRelationFilter = {
-  is?: Prisma.tb_userWhereInput
-  isNot?: Prisma.tb_userWhereInput
-}
-
 export type Tb_userNullableScalarRelationFilter = {
   is?: Prisma.tb_userWhereInput | null
   isNot?: Prisma.tb_userWhereInput | null
+}
+
+export type Tb_userScalarRelationFilter = {
+  is?: Prisma.tb_userWhereInput
+  isNot?: Prisma.tb_userWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -537,9 +558,47 @@ export type tb_userUncheckedUpdateManyWithoutRoleNestedInput = {
   deleteMany?: Prisma.tb_userScalarWhereInput | Prisma.tb_userScalarWhereInput[]
 }
 
+export type tb_userCreateNestedOneWithoutAssetsCreatedInput = {
+  create?: Prisma.XOR<Prisma.tb_userCreateWithoutAssetsCreatedInput, Prisma.tb_userUncheckedCreateWithoutAssetsCreatedInput>
+  connectOrCreate?: Prisma.tb_userCreateOrConnectWithoutAssetsCreatedInput
+  connect?: Prisma.tb_userWhereUniqueInput
+}
+
+export type tb_userCreateNestedOneWithoutAssetsUpdatedInput = {
+  create?: Prisma.XOR<Prisma.tb_userCreateWithoutAssetsUpdatedInput, Prisma.tb_userUncheckedCreateWithoutAssetsUpdatedInput>
+  connectOrCreate?: Prisma.tb_userCreateOrConnectWithoutAssetsUpdatedInput
+  connect?: Prisma.tb_userWhereUniqueInput
+}
+
+export type tb_userUpdateOneWithoutAssetsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.tb_userCreateWithoutAssetsCreatedInput, Prisma.tb_userUncheckedCreateWithoutAssetsCreatedInput>
+  connectOrCreate?: Prisma.tb_userCreateOrConnectWithoutAssetsCreatedInput
+  upsert?: Prisma.tb_userUpsertWithoutAssetsCreatedInput
+  disconnect?: Prisma.tb_userWhereInput | boolean
+  delete?: Prisma.tb_userWhereInput | boolean
+  connect?: Prisma.tb_userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tb_userUpdateToOneWithWhereWithoutAssetsCreatedInput, Prisma.tb_userUpdateWithoutAssetsCreatedInput>, Prisma.tb_userUncheckedUpdateWithoutAssetsCreatedInput>
+}
+
+export type tb_userUpdateOneWithoutAssetsUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.tb_userCreateWithoutAssetsUpdatedInput, Prisma.tb_userUncheckedCreateWithoutAssetsUpdatedInput>
+  connectOrCreate?: Prisma.tb_userCreateOrConnectWithoutAssetsUpdatedInput
+  upsert?: Prisma.tb_userUpsertWithoutAssetsUpdatedInput
+  disconnect?: Prisma.tb_userWhereInput | boolean
+  delete?: Prisma.tb_userWhereInput | boolean
+  connect?: Prisma.tb_userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tb_userUpdateToOneWithWhereWithoutAssetsUpdatedInput, Prisma.tb_userUpdateWithoutAssetsUpdatedInput>, Prisma.tb_userUncheckedUpdateWithoutAssetsUpdatedInput>
+}
+
 export type tb_userCreateNestedOneWithoutRequestsInput = {
   create?: Prisma.XOR<Prisma.tb_userCreateWithoutRequestsInput, Prisma.tb_userUncheckedCreateWithoutRequestsInput>
   connectOrCreate?: Prisma.tb_userCreateOrConnectWithoutRequestsInput
+  connect?: Prisma.tb_userWhereUniqueInput
+}
+
+export type tb_userCreateNestedOneWithoutRequestsApprovedInput = {
+  create?: Prisma.XOR<Prisma.tb_userCreateWithoutRequestsApprovedInput, Prisma.tb_userUncheckedCreateWithoutRequestsApprovedInput>
+  connectOrCreate?: Prisma.tb_userCreateOrConnectWithoutRequestsApprovedInput
   connect?: Prisma.tb_userWhereUniqueInput
 }
 
@@ -549,6 +608,16 @@ export type tb_userUpdateOneRequiredWithoutRequestsNestedInput = {
   upsert?: Prisma.tb_userUpsertWithoutRequestsInput
   connect?: Prisma.tb_userWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.tb_userUpdateToOneWithWhereWithoutRequestsInput, Prisma.tb_userUpdateWithoutRequestsInput>, Prisma.tb_userUncheckedUpdateWithoutRequestsInput>
+}
+
+export type tb_userUpdateOneWithoutRequestsApprovedNestedInput = {
+  create?: Prisma.XOR<Prisma.tb_userCreateWithoutRequestsApprovedInput, Prisma.tb_userUncheckedCreateWithoutRequestsApprovedInput>
+  connectOrCreate?: Prisma.tb_userCreateOrConnectWithoutRequestsApprovedInput
+  upsert?: Prisma.tb_userUpsertWithoutRequestsApprovedInput
+  disconnect?: Prisma.tb_userWhereInput | boolean
+  delete?: Prisma.tb_userWhereInput | boolean
+  connect?: Prisma.tb_userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tb_userUpdateToOneWithWhereWithoutRequestsApprovedInput, Prisma.tb_userUpdateWithoutRequestsApprovedInput>, Prisma.tb_userUncheckedUpdateWithoutRequestsApprovedInput>
 }
 
 export type tb_userCreateNestedOneWithoutAssignmentsInput = {
@@ -571,12 +640,10 @@ export type tb_userUpdateOneRequiredWithoutAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.tb_userUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.tb_userUpdateWithoutAssignmentsInput>, Prisma.tb_userUncheckedUpdateWithoutAssignmentsInput>
 }
 
-export type tb_userUpdateOneWithoutAssignmentsGivenNestedInput = {
+export type tb_userUpdateOneRequiredWithoutAssignmentsGivenNestedInput = {
   create?: Prisma.XOR<Prisma.tb_userCreateWithoutAssignmentsGivenInput, Prisma.tb_userUncheckedCreateWithoutAssignmentsGivenInput>
   connectOrCreate?: Prisma.tb_userCreateOrConnectWithoutAssignmentsGivenInput
   upsert?: Prisma.tb_userUpsertWithoutAssignmentsGivenInput
-  disconnect?: Prisma.tb_userWhereInput | boolean
-  delete?: Prisma.tb_userWhereInput | boolean
   connect?: Prisma.tb_userWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.tb_userUpdateToOneWithWhereWithoutAssignmentsGivenInput, Prisma.tb_userUpdateWithoutAssignmentsGivenInput>, Prisma.tb_userUncheckedUpdateWithoutAssignmentsGivenInput>
 }
@@ -621,10 +688,13 @@ export type tb_userCreateWithoutRoleInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userUncheckedCreateWithoutRoleInput = {
@@ -636,10 +706,13 @@ export type tb_userUncheckedCreateWithoutRoleInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userCreateOrConnectWithoutRoleInput = {
@@ -682,6 +755,178 @@ export type tb_userScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"tb_user"> | Date | string
 }
 
+export type tb_userCreateWithoutAssetsCreatedInput = {
+  name: string
+  email: string
+  password: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
+  requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
+  assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
+  assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
+  assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
+}
+
+export type tb_userUncheckedCreateWithoutAssetsCreatedInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  roleId: number
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
+  assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
+}
+
+export type tb_userCreateOrConnectWithoutAssetsCreatedInput = {
+  where: Prisma.tb_userWhereUniqueInput
+  create: Prisma.XOR<Prisma.tb_userCreateWithoutAssetsCreatedInput, Prisma.tb_userUncheckedCreateWithoutAssetsCreatedInput>
+}
+
+export type tb_userCreateWithoutAssetsUpdatedInput = {
+  name: string
+  email: string
+  password: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
+  requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
+  assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
+  assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
+  assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+}
+
+export type tb_userUncheckedCreateWithoutAssetsUpdatedInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  roleId: number
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
+  assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type tb_userCreateOrConnectWithoutAssetsUpdatedInput = {
+  where: Prisma.tb_userWhereUniqueInput
+  create: Prisma.XOR<Prisma.tb_userCreateWithoutAssetsUpdatedInput, Prisma.tb_userUncheckedCreateWithoutAssetsUpdatedInput>
+}
+
+export type tb_userUpsertWithoutAssetsCreatedInput = {
+  update: Prisma.XOR<Prisma.tb_userUpdateWithoutAssetsCreatedInput, Prisma.tb_userUncheckedUpdateWithoutAssetsCreatedInput>
+  create: Prisma.XOR<Prisma.tb_userCreateWithoutAssetsCreatedInput, Prisma.tb_userUncheckedCreateWithoutAssetsCreatedInput>
+  where?: Prisma.tb_userWhereInput
+}
+
+export type tb_userUpdateToOneWithWhereWithoutAssetsCreatedInput = {
+  where?: Prisma.tb_userWhereInput
+  data: Prisma.XOR<Prisma.tb_userUpdateWithoutAssetsCreatedInput, Prisma.tb_userUncheckedUpdateWithoutAssetsCreatedInput>
+}
+
+export type tb_userUpdateWithoutAssetsCreatedInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
+  requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
+  assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
+  assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type tb_userUncheckedUpdateWithoutAssetsCreatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
+  assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type tb_userUpsertWithoutAssetsUpdatedInput = {
+  update: Prisma.XOR<Prisma.tb_userUpdateWithoutAssetsUpdatedInput, Prisma.tb_userUncheckedUpdateWithoutAssetsUpdatedInput>
+  create: Prisma.XOR<Prisma.tb_userCreateWithoutAssetsUpdatedInput, Prisma.tb_userUncheckedCreateWithoutAssetsUpdatedInput>
+  where?: Prisma.tb_userWhereInput
+}
+
+export type tb_userUpdateToOneWithWhereWithoutAssetsUpdatedInput = {
+  where?: Prisma.tb_userWhereInput
+  data: Prisma.XOR<Prisma.tb_userUpdateWithoutAssetsUpdatedInput, Prisma.tb_userUncheckedUpdateWithoutAssetsUpdatedInput>
+}
+
+export type tb_userUpdateWithoutAssetsUpdatedInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
+  requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
+  assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
+  assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+}
+
+export type tb_userUncheckedUpdateWithoutAssetsUpdatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
+  assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
 export type tb_userCreateWithoutRequestsInput = {
   name: string
   email: string
@@ -690,10 +935,13 @@ export type tb_userCreateWithoutRequestsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userUncheckedCreateWithoutRequestsInput = {
@@ -705,15 +953,58 @@ export type tb_userUncheckedCreateWithoutRequestsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userCreateOrConnectWithoutRequestsInput = {
   where: Prisma.tb_userWhereUniqueInput
   create: Prisma.XOR<Prisma.tb_userCreateWithoutRequestsInput, Prisma.tb_userUncheckedCreateWithoutRequestsInput>
+}
+
+export type tb_userCreateWithoutRequestsApprovedInput = {
+  name: string
+  email: string
+  password: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
+  requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
+  assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
+  assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
+}
+
+export type tb_userUncheckedCreateWithoutRequestsApprovedInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  roleId: number
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
+}
+
+export type tb_userCreateOrConnectWithoutRequestsApprovedInput = {
+  where: Prisma.tb_userWhereUniqueInput
+  create: Prisma.XOR<Prisma.tb_userCreateWithoutRequestsApprovedInput, Prisma.tb_userUncheckedCreateWithoutRequestsApprovedInput>
 }
 
 export type tb_userUpsertWithoutRequestsInput = {
@@ -735,10 +1026,13 @@ export type tb_userUpdateWithoutRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUncheckedUpdateWithoutRequestsInput = {
@@ -750,10 +1044,59 @@ export type tb_userUncheckedUpdateWithoutRequestsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type tb_userUpsertWithoutRequestsApprovedInput = {
+  update: Prisma.XOR<Prisma.tb_userUpdateWithoutRequestsApprovedInput, Prisma.tb_userUncheckedUpdateWithoutRequestsApprovedInput>
+  create: Prisma.XOR<Prisma.tb_userCreateWithoutRequestsApprovedInput, Prisma.tb_userUncheckedCreateWithoutRequestsApprovedInput>
+  where?: Prisma.tb_userWhereInput
+}
+
+export type tb_userUpdateToOneWithWhereWithoutRequestsApprovedInput = {
+  where?: Prisma.tb_userWhereInput
+  data: Prisma.XOR<Prisma.tb_userUpdateWithoutRequestsApprovedInput, Prisma.tb_userUncheckedUpdateWithoutRequestsApprovedInput>
+}
+
+export type tb_userUpdateWithoutRequestsApprovedInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
+  requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
+  assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type tb_userUncheckedUpdateWithoutRequestsApprovedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
+  assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
+  assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userCreateWithoutAssignmentsInput = {
@@ -765,9 +1108,12 @@ export type tb_userCreateWithoutAssignmentsInput = {
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
   requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
   assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userUncheckedCreateWithoutAssignmentsInput = {
@@ -780,9 +1126,12 @@ export type tb_userUncheckedCreateWithoutAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userCreateOrConnectWithoutAssignmentsInput = {
@@ -799,9 +1148,12 @@ export type tb_userCreateWithoutAssignmentsGivenInput = {
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
   requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
   assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userUncheckedCreateWithoutAssignmentsGivenInput = {
@@ -814,9 +1166,12 @@ export type tb_userUncheckedCreateWithoutAssignmentsGivenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userCreateOrConnectWithoutAssignmentsGivenInput = {
@@ -844,9 +1199,12 @@ export type tb_userUpdateWithoutAssignmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
   requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUncheckedUpdateWithoutAssignmentsInput = {
@@ -859,9 +1217,12 @@ export type tb_userUncheckedUpdateWithoutAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUpsertWithoutAssignmentsGivenInput = {
@@ -884,9 +1245,12 @@ export type tb_userUpdateWithoutAssignmentsGivenInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
   requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUncheckedUpdateWithoutAssignmentsGivenInput = {
@@ -899,9 +1263,12 @@ export type tb_userUncheckedUpdateWithoutAssignmentsGivenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userCreateWithoutAssetLogsAsActorInput = {
@@ -913,9 +1280,12 @@ export type tb_userCreateWithoutAssetLogsAsActorInput = {
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
   requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
   assetLogsAsTarget?: Prisma.tb_asset_logCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userUncheckedCreateWithoutAssetLogsAsActorInput = {
@@ -928,9 +1298,12 @@ export type tb_userUncheckedCreateWithoutAssetLogsAsActorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutTargetUserInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userCreateOrConnectWithoutAssetLogsAsActorInput = {
@@ -947,9 +1320,12 @@ export type tb_userCreateWithoutAssetLogsAsTargetInput = {
   updatedAt?: Date | string
   role: Prisma.tb_roleCreateNestedOneWithoutUsersInput
   requests?: Prisma.tb_requestCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logCreateNestedManyWithoutActorInput
+  assetsCreated?: Prisma.tb_assetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userUncheckedCreateWithoutAssetLogsAsTargetInput = {
@@ -962,9 +1338,12 @@ export type tb_userUncheckedCreateWithoutAssetLogsAsTargetInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.tb_requestUncheckedCreateNestedManyWithoutUserInput
+  requestsApproved?: Prisma.tb_requestUncheckedCreateNestedManyWithoutApprovedByInput
   assignments?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutUserInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedCreateNestedManyWithoutAssignedByInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedCreateNestedManyWithoutActorInput
+  assetsCreated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.tb_assetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type tb_userCreateOrConnectWithoutAssetLogsAsTargetInput = {
@@ -992,9 +1371,12 @@ export type tb_userUpdateWithoutAssetLogsAsActorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
   requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUncheckedUpdateWithoutAssetLogsAsActorInput = {
@@ -1007,9 +1389,12 @@ export type tb_userUncheckedUpdateWithoutAssetLogsAsActorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUpsertWithoutAssetLogsAsTargetInput = {
@@ -1032,9 +1417,12 @@ export type tb_userUpdateWithoutAssetLogsAsTargetInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.tb_roleUpdateOneRequiredWithoutUsersNestedInput
   requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUncheckedUpdateWithoutAssetLogsAsTargetInput = {
@@ -1047,9 +1435,12 @@ export type tb_userUncheckedUpdateWithoutAssetLogsAsTargetInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userCreateManyRoleInput = {
@@ -1070,10 +1461,13 @@ export type tb_userUpdateWithoutRoleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUncheckedUpdateWithoutRoleInput = {
@@ -1085,10 +1479,13 @@ export type tb_userUncheckedUpdateWithoutRoleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.tb_requestUncheckedUpdateManyWithoutUserNestedInput
+  requestsApproved?: Prisma.tb_requestUncheckedUpdateManyWithoutApprovedByNestedInput
   assignments?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutUserNestedInput
   assignmentsGiven?: Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   assetLogsAsActor?: Prisma.tb_asset_logUncheckedUpdateManyWithoutActorNestedInput
   assetLogsAsTarget?: Prisma.tb_asset_logUncheckedUpdateManyWithoutTargetUserNestedInput
+  assetsCreated?: Prisma.tb_assetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.tb_assetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type tb_userUncheckedUpdateManyWithoutRoleInput = {
@@ -1108,18 +1505,24 @@ export type tb_userUncheckedUpdateManyWithoutRoleInput = {
 
 export type Tb_userCountOutputType = {
   requests: number
+  requestsApproved: number
   assignments: number
   assignmentsGiven: number
   assetLogsAsActor: number
   assetLogsAsTarget: number
+  assetsCreated: number
+  assetsUpdated: number
 }
 
 export type Tb_userCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requests?: boolean | Tb_userCountOutputTypeCountRequestsArgs
+  requestsApproved?: boolean | Tb_userCountOutputTypeCountRequestsApprovedArgs
   assignments?: boolean | Tb_userCountOutputTypeCountAssignmentsArgs
   assignmentsGiven?: boolean | Tb_userCountOutputTypeCountAssignmentsGivenArgs
   assetLogsAsActor?: boolean | Tb_userCountOutputTypeCountAssetLogsAsActorArgs
   assetLogsAsTarget?: boolean | Tb_userCountOutputTypeCountAssetLogsAsTargetArgs
+  assetsCreated?: boolean | Tb_userCountOutputTypeCountAssetsCreatedArgs
+  assetsUpdated?: boolean | Tb_userCountOutputTypeCountAssetsUpdatedArgs
 }
 
 /**
@@ -1136,6 +1539,13 @@ export type Tb_userCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
  * Tb_userCountOutputType without action
  */
 export type Tb_userCountOutputTypeCountRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.tb_requestWhereInput
+}
+
+/**
+ * Tb_userCountOutputType without action
+ */
+export type Tb_userCountOutputTypeCountRequestsApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.tb_requestWhereInput
 }
 
@@ -1167,6 +1577,20 @@ export type Tb_userCountOutputTypeCountAssetLogsAsTargetArgs<ExtArgs extends run
   where?: Prisma.tb_asset_logWhereInput
 }
 
+/**
+ * Tb_userCountOutputType without action
+ */
+export type Tb_userCountOutputTypeCountAssetsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.tb_assetWhereInput
+}
+
+/**
+ * Tb_userCountOutputType without action
+ */
+export type Tb_userCountOutputTypeCountAssetsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.tb_assetWhereInput
+}
+
 
 export type tb_userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1179,10 +1603,13 @@ export type tb_userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   role?: boolean | Prisma.tb_roleDefaultArgs<ExtArgs>
   requests?: boolean | Prisma.tb_user$requestsArgs<ExtArgs>
+  requestsApproved?: boolean | Prisma.tb_user$requestsApprovedArgs<ExtArgs>
   assignments?: boolean | Prisma.tb_user$assignmentsArgs<ExtArgs>
   assignmentsGiven?: boolean | Prisma.tb_user$assignmentsGivenArgs<ExtArgs>
   assetLogsAsActor?: boolean | Prisma.tb_user$assetLogsAsActorArgs<ExtArgs>
   assetLogsAsTarget?: boolean | Prisma.tb_user$assetLogsAsTargetArgs<ExtArgs>
+  assetsCreated?: boolean | Prisma.tb_user$assetsCreatedArgs<ExtArgs>
+  assetsUpdated?: boolean | Prisma.tb_user$assetsUpdatedArgs<ExtArgs>
   _count?: boolean | Prisma.Tb_userCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tb_user"]>
 
@@ -1225,10 +1652,13 @@ export type tb_userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type tb_userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.tb_roleDefaultArgs<ExtArgs>
   requests?: boolean | Prisma.tb_user$requestsArgs<ExtArgs>
+  requestsApproved?: boolean | Prisma.tb_user$requestsApprovedArgs<ExtArgs>
   assignments?: boolean | Prisma.tb_user$assignmentsArgs<ExtArgs>
   assignmentsGiven?: boolean | Prisma.tb_user$assignmentsGivenArgs<ExtArgs>
   assetLogsAsActor?: boolean | Prisma.tb_user$assetLogsAsActorArgs<ExtArgs>
   assetLogsAsTarget?: boolean | Prisma.tb_user$assetLogsAsTargetArgs<ExtArgs>
+  assetsCreated?: boolean | Prisma.tb_user$assetsCreatedArgs<ExtArgs>
+  assetsUpdated?: boolean | Prisma.tb_user$assetsUpdatedArgs<ExtArgs>
   _count?: boolean | Prisma.Tb_userCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type tb_userIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1243,10 +1673,13 @@ export type $tb_userPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     role: Prisma.$tb_rolePayload<ExtArgs>
     requests: Prisma.$tb_requestPayload<ExtArgs>[]
+    requestsApproved: Prisma.$tb_requestPayload<ExtArgs>[]
     assignments: Prisma.$tb_asset_assignmentPayload<ExtArgs>[]
     assignmentsGiven: Prisma.$tb_asset_assignmentPayload<ExtArgs>[]
     assetLogsAsActor: Prisma.$tb_asset_logPayload<ExtArgs>[]
     assetLogsAsTarget: Prisma.$tb_asset_logPayload<ExtArgs>[]
+    assetsCreated: Prisma.$tb_assetPayload<ExtArgs>[]
+    assetsUpdated: Prisma.$tb_assetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1653,10 +2086,13 @@ export interface Prisma__tb_userClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   role<T extends Prisma.tb_roleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_roleDefaultArgs<ExtArgs>>): Prisma.Prisma__tb_roleClient<runtime.Types.Result.GetResult<Prisma.$tb_rolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   requests<T extends Prisma.tb_user$requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_user$requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_requestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestsApproved<T extends Prisma.tb_user$requestsApprovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_user$requestsApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_requestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignments<T extends Prisma.tb_user$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_user$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_asset_assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignmentsGiven<T extends Prisma.tb_user$assignmentsGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_user$assignmentsGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_asset_assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assetLogsAsActor<T extends Prisma.tb_user$assetLogsAsActorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_user$assetLogsAsActorArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_asset_logPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assetLogsAsTarget<T extends Prisma.tb_user$assetLogsAsTargetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_user$assetLogsAsTargetArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_asset_logPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assetsCreated<T extends Prisma.tb_user$assetsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_user$assetsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_assetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assetsUpdated<T extends Prisma.tb_user$assetsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_user$assetsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tb_assetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2119,6 +2555,30 @@ export type tb_user$requestsArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * tb_user.requestsApproved
+ */
+export type tb_user$requestsApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tb_request
+   */
+  select?: Prisma.tb_requestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tb_request
+   */
+  omit?: Prisma.tb_requestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tb_requestInclude<ExtArgs> | null
+  where?: Prisma.tb_requestWhereInput
+  orderBy?: Prisma.tb_requestOrderByWithRelationInput | Prisma.tb_requestOrderByWithRelationInput[]
+  cursor?: Prisma.tb_requestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Tb_requestScalarFieldEnum | Prisma.Tb_requestScalarFieldEnum[]
+}
+
+/**
  * tb_user.assignments
  */
 export type tb_user$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2212,6 +2672,54 @@ export type tb_user$assetLogsAsTargetArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.Tb_asset_logScalarFieldEnum | Prisma.Tb_asset_logScalarFieldEnum[]
+}
+
+/**
+ * tb_user.assetsCreated
+ */
+export type tb_user$assetsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tb_asset
+   */
+  select?: Prisma.tb_assetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tb_asset
+   */
+  omit?: Prisma.tb_assetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tb_assetInclude<ExtArgs> | null
+  where?: Prisma.tb_assetWhereInput
+  orderBy?: Prisma.tb_assetOrderByWithRelationInput | Prisma.tb_assetOrderByWithRelationInput[]
+  cursor?: Prisma.tb_assetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Tb_assetScalarFieldEnum | Prisma.Tb_assetScalarFieldEnum[]
+}
+
+/**
+ * tb_user.assetsUpdated
+ */
+export type tb_user$assetsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tb_asset
+   */
+  select?: Prisma.tb_assetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tb_asset
+   */
+  omit?: Prisma.tb_assetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tb_assetInclude<ExtArgs> | null
+  where?: Prisma.tb_assetWhereInput
+  orderBy?: Prisma.tb_assetOrderByWithRelationInput | Prisma.tb_assetOrderByWithRelationInput[]
+  cursor?: Prisma.tb_assetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Tb_assetScalarFieldEnum | Prisma.Tb_assetScalarFieldEnum[]
 }
 
 /**

@@ -67,6 +67,7 @@ export type Tb_asset_logCountAggregateOutputType = {
   targetUserId: number
   action: number
   description: number
+  details: number
   createdAt: number
   _all: number
 }
@@ -113,6 +114,7 @@ export type Tb_asset_logCountAggregateInputType = {
   targetUserId?: true
   action?: true
   description?: true
+  details?: true
   createdAt?: true
   _all?: true
 }
@@ -210,6 +212,7 @@ export type Tb_asset_logGroupByOutputType = {
   targetUserId: number | null
   action: $Enums.AssetLogAction
   description: string | null
+  details: runtime.JsonValue | null
   createdAt: Date
   _count: Tb_asset_logCountAggregateOutputType | null
   _avg: Tb_asset_logAvgAggregateOutputType | null
@@ -243,6 +246,7 @@ export type tb_asset_logWhereInput = {
   targetUserId?: Prisma.IntNullableFilter<"tb_asset_log"> | number | null
   action?: Prisma.EnumAssetLogActionFilter<"tb_asset_log"> | $Enums.AssetLogAction
   description?: Prisma.StringNullableFilter<"tb_asset_log"> | string | null
+  details?: Prisma.JsonNullableFilter<"tb_asset_log">
   createdAt?: Prisma.DateTimeFilter<"tb_asset_log"> | Date | string
   asset?: Prisma.XOR<Prisma.Tb_assetScalarRelationFilter, Prisma.tb_assetWhereInput>
   actor?: Prisma.XOR<Prisma.Tb_userNullableScalarRelationFilter, Prisma.tb_userWhereInput> | null
@@ -256,6 +260,7 @@ export type tb_asset_logOrderByWithRelationInput = {
   targetUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   action?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  details?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   asset?: Prisma.tb_assetOrderByWithRelationInput
   actor?: Prisma.tb_userOrderByWithRelationInput
@@ -272,6 +277,7 @@ export type tb_asset_logWhereUniqueInput = Prisma.AtLeast<{
   targetUserId?: Prisma.IntNullableFilter<"tb_asset_log"> | number | null
   action?: Prisma.EnumAssetLogActionFilter<"tb_asset_log"> | $Enums.AssetLogAction
   description?: Prisma.StringNullableFilter<"tb_asset_log"> | string | null
+  details?: Prisma.JsonNullableFilter<"tb_asset_log">
   createdAt?: Prisma.DateTimeFilter<"tb_asset_log"> | Date | string
   asset?: Prisma.XOR<Prisma.Tb_assetScalarRelationFilter, Prisma.tb_assetWhereInput>
   actor?: Prisma.XOR<Prisma.Tb_userNullableScalarRelationFilter, Prisma.tb_userWhereInput> | null
@@ -285,6 +291,7 @@ export type tb_asset_logOrderByWithAggregationInput = {
   targetUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   action?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  details?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.tb_asset_logCountOrderByAggregateInput
   _avg?: Prisma.tb_asset_logAvgOrderByAggregateInput
@@ -303,12 +310,14 @@ export type tb_asset_logScalarWhereWithAggregatesInput = {
   targetUserId?: Prisma.IntNullableWithAggregatesFilter<"tb_asset_log"> | number | null
   action?: Prisma.EnumAssetLogActionWithAggregatesFilter<"tb_asset_log"> | $Enums.AssetLogAction
   description?: Prisma.StringNullableWithAggregatesFilter<"tb_asset_log"> | string | null
+  details?: Prisma.JsonNullableWithAggregatesFilter<"tb_asset_log">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"tb_asset_log"> | Date | string
 }
 
 export type tb_asset_logCreateInput = {
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   asset: Prisma.tb_assetCreateNestedOneWithoutLogsInput
   actor?: Prisma.tb_userCreateNestedOneWithoutAssetLogsAsActorInput
@@ -322,12 +331,14 @@ export type tb_asset_logUncheckedCreateInput = {
   targetUserId?: number | null
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type tb_asset_logUpdateInput = {
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   asset?: Prisma.tb_assetUpdateOneRequiredWithoutLogsNestedInput
   actor?: Prisma.tb_userUpdateOneWithoutAssetLogsAsActorNestedInput
@@ -341,6 +352,7 @@ export type tb_asset_logUncheckedUpdateInput = {
   targetUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -351,12 +363,14 @@ export type tb_asset_logCreateManyInput = {
   targetUserId?: number | null
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type tb_asset_logUpdateManyMutationInput = {
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -367,6 +381,7 @@ export type tb_asset_logUncheckedUpdateManyInput = {
   targetUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -387,6 +402,7 @@ export type tb_asset_logCountOrderByAggregateInput = {
   targetUserId?: Prisma.SortOrder
   action?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  details?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -554,17 +570,10 @@ export type EnumAssetLogActionFieldUpdateOperationsInput = {
   set?: $Enums.AssetLogAction
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type tb_asset_logCreateWithoutActorInput = {
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   asset: Prisma.tb_assetCreateNestedOneWithoutLogsInput
   targetUser?: Prisma.tb_userCreateNestedOneWithoutAssetLogsAsTargetInput
@@ -576,6 +585,7 @@ export type tb_asset_logUncheckedCreateWithoutActorInput = {
   targetUserId?: number | null
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -592,6 +602,7 @@ export type tb_asset_logCreateManyActorInputEnvelope = {
 export type tb_asset_logCreateWithoutTargetUserInput = {
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   asset: Prisma.tb_assetCreateNestedOneWithoutLogsInput
   actor?: Prisma.tb_userCreateNestedOneWithoutAssetLogsAsActorInput
@@ -603,6 +614,7 @@ export type tb_asset_logUncheckedCreateWithoutTargetUserInput = {
   actorId?: number | null
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -642,6 +654,7 @@ export type tb_asset_logScalarWhereInput = {
   targetUserId?: Prisma.IntNullableFilter<"tb_asset_log"> | number | null
   action?: Prisma.EnumAssetLogActionFilter<"tb_asset_log"> | $Enums.AssetLogAction
   description?: Prisma.StringNullableFilter<"tb_asset_log"> | string | null
+  details?: Prisma.JsonNullableFilter<"tb_asset_log">
   createdAt?: Prisma.DateTimeFilter<"tb_asset_log"> | Date | string
 }
 
@@ -664,6 +677,7 @@ export type tb_asset_logUpdateManyWithWhereWithoutTargetUserInput = {
 export type tb_asset_logCreateWithoutAssetInput = {
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   actor?: Prisma.tb_userCreateNestedOneWithoutAssetLogsAsActorInput
   targetUser?: Prisma.tb_userCreateNestedOneWithoutAssetLogsAsTargetInput
@@ -675,6 +689,7 @@ export type tb_asset_logUncheckedCreateWithoutAssetInput = {
   targetUserId?: number | null
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -710,6 +725,7 @@ export type tb_asset_logCreateManyActorInput = {
   targetUserId?: number | null
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -719,12 +735,14 @@ export type tb_asset_logCreateManyTargetUserInput = {
   actorId?: number | null
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type tb_asset_logUpdateWithoutActorInput = {
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   asset?: Prisma.tb_assetUpdateOneRequiredWithoutLogsNestedInput
   targetUser?: Prisma.tb_userUpdateOneWithoutAssetLogsAsTargetNestedInput
@@ -736,6 +754,7 @@ export type tb_asset_logUncheckedUpdateWithoutActorInput = {
   targetUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -745,12 +764,14 @@ export type tb_asset_logUncheckedUpdateManyWithoutActorInput = {
   targetUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tb_asset_logUpdateWithoutTargetUserInput = {
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   asset?: Prisma.tb_assetUpdateOneRequiredWithoutLogsNestedInput
   actor?: Prisma.tb_userUpdateOneWithoutAssetLogsAsActorNestedInput
@@ -762,6 +783,7 @@ export type tb_asset_logUncheckedUpdateWithoutTargetUserInput = {
   actorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -771,6 +793,7 @@ export type tb_asset_logUncheckedUpdateManyWithoutTargetUserInput = {
   actorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -780,12 +803,14 @@ export type tb_asset_logCreateManyAssetInput = {
   targetUserId?: number | null
   action: $Enums.AssetLogAction
   description?: string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type tb_asset_logUpdateWithoutAssetInput = {
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actor?: Prisma.tb_userUpdateOneWithoutAssetLogsAsActorNestedInput
   targetUser?: Prisma.tb_userUpdateOneWithoutAssetLogsAsTargetNestedInput
@@ -797,6 +822,7 @@ export type tb_asset_logUncheckedUpdateWithoutAssetInput = {
   targetUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -806,6 +832,7 @@ export type tb_asset_logUncheckedUpdateManyWithoutAssetInput = {
   targetUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   action?: Prisma.EnumAssetLogActionFieldUpdateOperationsInput | $Enums.AssetLogAction
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -818,6 +845,7 @@ export type tb_asset_logSelect<ExtArgs extends runtime.Types.Extensions.Internal
   targetUserId?: boolean
   action?: boolean
   description?: boolean
+  details?: boolean
   createdAt?: boolean
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
   actor?: boolean | Prisma.tb_asset_log$actorArgs<ExtArgs>
@@ -831,6 +859,7 @@ export type tb_asset_logSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   targetUserId?: boolean
   action?: boolean
   description?: boolean
+  details?: boolean
   createdAt?: boolean
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
   actor?: boolean | Prisma.tb_asset_log$actorArgs<ExtArgs>
@@ -844,6 +873,7 @@ export type tb_asset_logSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   targetUserId?: boolean
   action?: boolean
   description?: boolean
+  details?: boolean
   createdAt?: boolean
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
   actor?: boolean | Prisma.tb_asset_log$actorArgs<ExtArgs>
@@ -857,10 +887,11 @@ export type tb_asset_logSelectScalar = {
   targetUserId?: boolean
   action?: boolean
   description?: boolean
+  details?: boolean
   createdAt?: boolean
 }
 
-export type tb_asset_logOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assetId" | "actorId" | "targetUserId" | "action" | "description" | "createdAt", ExtArgs["result"]["tb_asset_log"]>
+export type tb_asset_logOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assetId" | "actorId" | "targetUserId" | "action" | "description" | "details" | "createdAt", ExtArgs["result"]["tb_asset_log"]>
 export type tb_asset_logInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
   actor?: boolean | Prisma.tb_asset_log$actorArgs<ExtArgs>
@@ -891,6 +922,7 @@ export type $tb_asset_logPayload<ExtArgs extends runtime.Types.Extensions.Intern
     targetUserId: number | null
     action: $Enums.AssetLogAction
     description: string | null
+    details: runtime.JsonValue | null
     createdAt: Date
   }, ExtArgs["result"]["tb_asset_log"]>
   composites: {}
@@ -1324,6 +1356,7 @@ export interface tb_asset_logFieldRefs {
   readonly targetUserId: Prisma.FieldRef<"tb_asset_log", 'Int'>
   readonly action: Prisma.FieldRef<"tb_asset_log", 'AssetLogAction'>
   readonly description: Prisma.FieldRef<"tb_asset_log", 'String'>
+  readonly details: Prisma.FieldRef<"tb_asset_log", 'Json'>
   readonly createdAt: Prisma.FieldRef<"tb_asset_log", 'DateTime'>
 }
     

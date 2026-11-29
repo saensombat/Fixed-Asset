@@ -1,4 +1,4 @@
-import { IsDateString, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
+import {  IsDateString, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-validator';
 
 export class CreateAssetDto {
     @IsString()
@@ -23,9 +23,11 @@ export class CreateAssetDto {
 
     @IsOptional()
     @IsString()
+    @IsNotEmpty()
     serialNumber?: string;
 
     @IsInt()
+    @Min(1)
     statusId!: number;
 
     @IsOptional()
@@ -33,7 +35,8 @@ export class CreateAssetDto {
     purchaseDate?: string;
 
     @IsOptional()
-    @IsNumber()
+    @IsNumber({ maxDecimalPlaces: 2 })
+    @Min(0)
     purchasePrice?: number;
 
     @IsOptional()

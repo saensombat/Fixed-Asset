@@ -2,7 +2,7 @@ import { Body, Controller, DefaultValuePipe, Get, Param, ParseIntPipe, Patch, Po
 import { AssetAssignmentsService } from './asset-assignments.service';
 import { CreateAssetAssignmentsDto } from './dto/create-asset-assignments.dto/create-asset-assignments.dto';
 import { tb_asset_assignment } from 'src/generated/prisma/client';
-import { Roles } from 'src/auth/decorators';
+import { CurrentUser, Roles } from 'src/auth/decorators';
 
 // ต้องตรงกับ payload ที่ JWT strategy คืนจาก validate()
 type AuthedRequest = { user: { id: number } };
@@ -44,12 +44,9 @@ export class AssetAssignmentsController {
 
     // POST /asset-assignments  (ถ้าอยากคง path เดิมให้ใช้ @Post('create'))
     @Roles('SUPER_ADMIN', 'ADMIN')
-    @Post('create')
-    createAssetAssign(
-        @Body() dto: CreateAssetAssignmentsDto,
-        @Req() req: AuthedRequest,
-    ): Promise<tb_asset_assignment> {
-        return this.assetAssignmentsService.createAssetAssign(dto, req.user.id);
+    @Post('create-asset-assign')
+    createAssetAssign( @Body() dto: CreateAssetAssignmentsDto, @CurrentUser() user: { id: number }): Promise<tb_asset_assignment> {
+        return this.assetAssignmentsService.createAssetAssign(dto, user.id);
     }
 
     // PATCH /asset-assignments/:id/return
