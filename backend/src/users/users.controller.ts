@@ -1,7 +1,6 @@
 import { Controller, Get, Post, Put, Param, Body, ParseIntPipe } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto/create-user.dto';
-import { tb_user } from '../generated/prisma/client';
 import { UpdateUserDto } from './dto/update-user.dto/update-user.dto';
 import { Roles } from 'src/auth/decorators';
 import { SafeUser } from 'src/util/users/user.type';

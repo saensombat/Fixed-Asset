@@ -9,25 +9,11 @@
 * 🟢 You can import this file directly.
 */
 
-export const RequestStatus = {
-  PENDING: 'PENDING',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type RequestStatus = (typeof RequestStatus)[keyof typeof RequestStatus]
-
-
 export const AssetLogAction = {
   CREATED: 'CREATED',
   UPDATED: 'UPDATED',
   ASSIGNED: 'ASSIGNED',
   RETURNED: 'RETURNED',
-  REQUESTED: 'REQUESTED',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED',
-  CANCELLED: 'CANCELLED',
   REPAIR: 'REPAIR',
   LOST: 'LOST',
   FOUND: 'FOUND',

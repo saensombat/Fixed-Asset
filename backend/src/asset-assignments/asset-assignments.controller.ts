@@ -54,8 +54,9 @@ export class AssetAssignmentsController {
     @Patch(':id/return')
     returnAsset(
         @Param('id', ParseIntPipe) id: number,
-        @Req() req: AuthedRequest,
+        @CurrentUser() user: { id: number },
     ): Promise<tb_asset_assignment> {
-        return this.assetAssignmentsService.returnAsset(id, req.user.id);
+        console.log('Returning asset assignment with ID:', id, 'by user ID:', user.id); // Debug log to check the parameters
+        return this.assetAssignmentsService.returnAsset(id, user.id);
     }
 }

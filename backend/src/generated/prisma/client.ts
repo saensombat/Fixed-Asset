@@ -60,11 +60,6 @@ export type tb_asset = Prisma.tb_assetModel
  */
 export type tb_asset_status = Prisma.tb_asset_statusModel
 /**
- * Model tb_request
- * 
- */
-export type tb_request = Prisma.tb_requestModel
-/**
  * Model tb_asset_assignment
  * 
  */

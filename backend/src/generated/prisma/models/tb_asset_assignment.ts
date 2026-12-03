@@ -31,7 +31,6 @@ export type Tb_asset_assignmentAvgAggregateOutputType = {
   userId: number | null
   assetId: number | null
   assignedById: number | null
-  requestId: number | null
 }
 
 export type Tb_asset_assignmentSumAggregateOutputType = {
@@ -39,7 +38,6 @@ export type Tb_asset_assignmentSumAggregateOutputType = {
   userId: number | null
   assetId: number | null
   assignedById: number | null
-  requestId: number | null
 }
 
 export type Tb_asset_assignmentMinAggregateOutputType = {
@@ -47,7 +45,6 @@ export type Tb_asset_assignmentMinAggregateOutputType = {
   userId: number | null
   assetId: number | null
   assignedById: number | null
-  requestId: number | null
   assignedAt: Date | null
   returnedAt: Date | null
 }
@@ -57,7 +54,6 @@ export type Tb_asset_assignmentMaxAggregateOutputType = {
   userId: number | null
   assetId: number | null
   assignedById: number | null
-  requestId: number | null
   assignedAt: Date | null
   returnedAt: Date | null
 }
@@ -67,7 +63,6 @@ export type Tb_asset_assignmentCountAggregateOutputType = {
   userId: number
   assetId: number
   assignedById: number
-  requestId: number
   assignedAt: number
   returnedAt: number
   _all: number
@@ -79,7 +74,6 @@ export type Tb_asset_assignmentAvgAggregateInputType = {
   userId?: true
   assetId?: true
   assignedById?: true
-  requestId?: true
 }
 
 export type Tb_asset_assignmentSumAggregateInputType = {
@@ -87,7 +81,6 @@ export type Tb_asset_assignmentSumAggregateInputType = {
   userId?: true
   assetId?: true
   assignedById?: true
-  requestId?: true
 }
 
 export type Tb_asset_assignmentMinAggregateInputType = {
@@ -95,7 +88,6 @@ export type Tb_asset_assignmentMinAggregateInputType = {
   userId?: true
   assetId?: true
   assignedById?: true
-  requestId?: true
   assignedAt?: true
   returnedAt?: true
 }
@@ -105,7 +97,6 @@ export type Tb_asset_assignmentMaxAggregateInputType = {
   userId?: true
   assetId?: true
   assignedById?: true
-  requestId?: true
   assignedAt?: true
   returnedAt?: true
 }
@@ -115,7 +106,6 @@ export type Tb_asset_assignmentCountAggregateInputType = {
   userId?: true
   assetId?: true
   assignedById?: true
-  requestId?: true
   assignedAt?: true
   returnedAt?: true
   _all?: true
@@ -212,7 +202,6 @@ export type Tb_asset_assignmentGroupByOutputType = {
   userId: number
   assetId: number
   assignedById: number
-  requestId: number | null
   assignedAt: Date
   returnedAt: Date | null
   _count: Tb_asset_assignmentCountAggregateOutputType | null
@@ -245,13 +234,11 @@ export type tb_asset_assignmentWhereInput = {
   userId?: Prisma.IntFilter<"tb_asset_assignment"> | number
   assetId?: Prisma.IntFilter<"tb_asset_assignment"> | number
   assignedById?: Prisma.IntFilter<"tb_asset_assignment"> | number
-  requestId?: Prisma.IntNullableFilter<"tb_asset_assignment"> | number | null
   assignedAt?: Prisma.DateTimeFilter<"tb_asset_assignment"> | Date | string
   returnedAt?: Prisma.DateTimeNullableFilter<"tb_asset_assignment"> | Date | string | null
   user?: Prisma.XOR<Prisma.Tb_userScalarRelationFilter, Prisma.tb_userWhereInput>
   assignedBy?: Prisma.XOR<Prisma.Tb_userScalarRelationFilter, Prisma.tb_userWhereInput>
   asset?: Prisma.XOR<Prisma.Tb_assetScalarRelationFilter, Prisma.tb_assetWhereInput>
-  request?: Prisma.XOR<Prisma.Tb_requestNullableScalarRelationFilter, Prisma.tb_requestWhereInput> | null
 }
 
 export type tb_asset_assignmentOrderByWithRelationInput = {
@@ -259,13 +246,11 @@ export type tb_asset_assignmentOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   assetId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   returnedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.tb_userOrderByWithRelationInput
   assignedBy?: Prisma.tb_userOrderByWithRelationInput
   asset?: Prisma.tb_assetOrderByWithRelationInput
-  request?: Prisma.tb_requestOrderByWithRelationInput
 }
 
 export type tb_asset_assignmentWhereUniqueInput = Prisma.AtLeast<{
@@ -276,13 +261,11 @@ export type tb_asset_assignmentWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.IntFilter<"tb_asset_assignment"> | number
   assetId?: Prisma.IntFilter<"tb_asset_assignment"> | number
   assignedById?: Prisma.IntFilter<"tb_asset_assignment"> | number
-  requestId?: Prisma.IntNullableFilter<"tb_asset_assignment"> | number | null
   assignedAt?: Prisma.DateTimeFilter<"tb_asset_assignment"> | Date | string
   returnedAt?: Prisma.DateTimeNullableFilter<"tb_asset_assignment"> | Date | string | null
   user?: Prisma.XOR<Prisma.Tb_userScalarRelationFilter, Prisma.tb_userWhereInput>
   assignedBy?: Prisma.XOR<Prisma.Tb_userScalarRelationFilter, Prisma.tb_userWhereInput>
   asset?: Prisma.XOR<Prisma.Tb_assetScalarRelationFilter, Prisma.tb_assetWhereInput>
-  request?: Prisma.XOR<Prisma.Tb_requestNullableScalarRelationFilter, Prisma.tb_requestWhereInput> | null
 }, "id">
 
 export type tb_asset_assignmentOrderByWithAggregationInput = {
@@ -290,7 +273,6 @@ export type tb_asset_assignmentOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   assetId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   returnedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.tb_asset_assignmentCountOrderByAggregateInput
@@ -308,7 +290,6 @@ export type tb_asset_assignmentScalarWhereWithAggregatesInput = {
   userId?: Prisma.IntWithAggregatesFilter<"tb_asset_assignment"> | number
   assetId?: Prisma.IntWithAggregatesFilter<"tb_asset_assignment"> | number
   assignedById?: Prisma.IntWithAggregatesFilter<"tb_asset_assignment"> | number
-  requestId?: Prisma.IntNullableWithAggregatesFilter<"tb_asset_assignment"> | number | null
   assignedAt?: Prisma.DateTimeWithAggregatesFilter<"tb_asset_assignment"> | Date | string
   returnedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"tb_asset_assignment"> | Date | string | null
 }
@@ -319,7 +300,6 @@ export type tb_asset_assignmentCreateInput = {
   user: Prisma.tb_userCreateNestedOneWithoutAssignmentsInput
   assignedBy: Prisma.tb_userCreateNestedOneWithoutAssignmentsGivenInput
   asset: Prisma.tb_assetCreateNestedOneWithoutAssignmentsInput
-  request?: Prisma.tb_requestCreateNestedOneWithoutAssignmentsInput
 }
 
 export type tb_asset_assignmentUncheckedCreateInput = {
@@ -327,7 +307,6 @@ export type tb_asset_assignmentUncheckedCreateInput = {
   userId: number
   assetId: number
   assignedById: number
-  requestId?: number | null
   assignedAt?: Date | string
   returnedAt?: Date | string | null
 }
@@ -338,7 +317,6 @@ export type tb_asset_assignmentUpdateInput = {
   user?: Prisma.tb_userUpdateOneRequiredWithoutAssignmentsNestedInput
   assignedBy?: Prisma.tb_userUpdateOneRequiredWithoutAssignmentsGivenNestedInput
   asset?: Prisma.tb_assetUpdateOneRequiredWithoutAssignmentsNestedInput
-  request?: Prisma.tb_requestUpdateOneWithoutAssignmentsNestedInput
 }
 
 export type tb_asset_assignmentUncheckedUpdateInput = {
@@ -346,7 +324,6 @@ export type tb_asset_assignmentUncheckedUpdateInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   assetId?: Prisma.IntFieldUpdateOperationsInput | number
   assignedById?: Prisma.IntFieldUpdateOperationsInput | number
-  requestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -356,7 +333,6 @@ export type tb_asset_assignmentCreateManyInput = {
   userId: number
   assetId: number
   assignedById: number
-  requestId?: number | null
   assignedAt?: Date | string
   returnedAt?: Date | string | null
 }
@@ -371,7 +347,6 @@ export type tb_asset_assignmentUncheckedUpdateManyInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   assetId?: Prisma.IntFieldUpdateOperationsInput | number
   assignedById?: Prisma.IntFieldUpdateOperationsInput | number
-  requestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -391,7 +366,6 @@ export type tb_asset_assignmentCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   assetId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  requestId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   returnedAt?: Prisma.SortOrder
 }
@@ -401,7 +375,6 @@ export type tb_asset_assignmentAvgOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   assetId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  requestId?: Prisma.SortOrder
 }
 
 export type tb_asset_assignmentMaxOrderByAggregateInput = {
@@ -409,7 +382,6 @@ export type tb_asset_assignmentMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   assetId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  requestId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   returnedAt?: Prisma.SortOrder
 }
@@ -419,7 +391,6 @@ export type tb_asset_assignmentMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   assetId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  requestId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   returnedAt?: Prisma.SortOrder
 }
@@ -429,7 +400,6 @@ export type tb_asset_assignmentSumOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   assetId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  requestId?: Prisma.SortOrder
 }
 
 export type tb_asset_assignmentCreateNestedManyWithoutUserInput = {
@@ -558,61 +528,17 @@ export type tb_asset_assignmentUncheckedUpdateManyWithoutAssetNestedInput = {
   deleteMany?: Prisma.tb_asset_assignmentScalarWhereInput | Prisma.tb_asset_assignmentScalarWhereInput[]
 }
 
-export type tb_asset_assignmentCreateNestedManyWithoutRequestInput = {
-  create?: Prisma.XOR<Prisma.tb_asset_assignmentCreateWithoutRequestInput, Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput> | Prisma.tb_asset_assignmentCreateWithoutRequestInput[] | Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput[]
-  connectOrCreate?: Prisma.tb_asset_assignmentCreateOrConnectWithoutRequestInput | Prisma.tb_asset_assignmentCreateOrConnectWithoutRequestInput[]
-  createMany?: Prisma.tb_asset_assignmentCreateManyRequestInputEnvelope
-  connect?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-}
-
-export type tb_asset_assignmentUncheckedCreateNestedManyWithoutRequestInput = {
-  create?: Prisma.XOR<Prisma.tb_asset_assignmentCreateWithoutRequestInput, Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput> | Prisma.tb_asset_assignmentCreateWithoutRequestInput[] | Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput[]
-  connectOrCreate?: Prisma.tb_asset_assignmentCreateOrConnectWithoutRequestInput | Prisma.tb_asset_assignmentCreateOrConnectWithoutRequestInput[]
-  createMany?: Prisma.tb_asset_assignmentCreateManyRequestInputEnvelope
-  connect?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-}
-
-export type tb_asset_assignmentUpdateManyWithoutRequestNestedInput = {
-  create?: Prisma.XOR<Prisma.tb_asset_assignmentCreateWithoutRequestInput, Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput> | Prisma.tb_asset_assignmentCreateWithoutRequestInput[] | Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput[]
-  connectOrCreate?: Prisma.tb_asset_assignmentCreateOrConnectWithoutRequestInput | Prisma.tb_asset_assignmentCreateOrConnectWithoutRequestInput[]
-  upsert?: Prisma.tb_asset_assignmentUpsertWithWhereUniqueWithoutRequestInput | Prisma.tb_asset_assignmentUpsertWithWhereUniqueWithoutRequestInput[]
-  createMany?: Prisma.tb_asset_assignmentCreateManyRequestInputEnvelope
-  set?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-  disconnect?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-  delete?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-  connect?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-  update?: Prisma.tb_asset_assignmentUpdateWithWhereUniqueWithoutRequestInput | Prisma.tb_asset_assignmentUpdateWithWhereUniqueWithoutRequestInput[]
-  updateMany?: Prisma.tb_asset_assignmentUpdateManyWithWhereWithoutRequestInput | Prisma.tb_asset_assignmentUpdateManyWithWhereWithoutRequestInput[]
-  deleteMany?: Prisma.tb_asset_assignmentScalarWhereInput | Prisma.tb_asset_assignmentScalarWhereInput[]
-}
-
-export type tb_asset_assignmentUncheckedUpdateManyWithoutRequestNestedInput = {
-  create?: Prisma.XOR<Prisma.tb_asset_assignmentCreateWithoutRequestInput, Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput> | Prisma.tb_asset_assignmentCreateWithoutRequestInput[] | Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput[]
-  connectOrCreate?: Prisma.tb_asset_assignmentCreateOrConnectWithoutRequestInput | Prisma.tb_asset_assignmentCreateOrConnectWithoutRequestInput[]
-  upsert?: Prisma.tb_asset_assignmentUpsertWithWhereUniqueWithoutRequestInput | Prisma.tb_asset_assignmentUpsertWithWhereUniqueWithoutRequestInput[]
-  createMany?: Prisma.tb_asset_assignmentCreateManyRequestInputEnvelope
-  set?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-  disconnect?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-  delete?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-  connect?: Prisma.tb_asset_assignmentWhereUniqueInput | Prisma.tb_asset_assignmentWhereUniqueInput[]
-  update?: Prisma.tb_asset_assignmentUpdateWithWhereUniqueWithoutRequestInput | Prisma.tb_asset_assignmentUpdateWithWhereUniqueWithoutRequestInput[]
-  updateMany?: Prisma.tb_asset_assignmentUpdateManyWithWhereWithoutRequestInput | Prisma.tb_asset_assignmentUpdateManyWithWhereWithoutRequestInput[]
-  deleteMany?: Prisma.tb_asset_assignmentScalarWhereInput | Prisma.tb_asset_assignmentScalarWhereInput[]
-}
-
 export type tb_asset_assignmentCreateWithoutUserInput = {
   assignedAt?: Date | string
   returnedAt?: Date | string | null
   assignedBy: Prisma.tb_userCreateNestedOneWithoutAssignmentsGivenInput
   asset: Prisma.tb_assetCreateNestedOneWithoutAssignmentsInput
-  request?: Prisma.tb_requestCreateNestedOneWithoutAssignmentsInput
 }
 
 export type tb_asset_assignmentUncheckedCreateWithoutUserInput = {
   id?: number
   assetId: number
   assignedById: number
-  requestId?: number | null
   assignedAt?: Date | string
   returnedAt?: Date | string | null
 }
@@ -632,14 +558,12 @@ export type tb_asset_assignmentCreateWithoutAssignedByInput = {
   returnedAt?: Date | string | null
   user: Prisma.tb_userCreateNestedOneWithoutAssignmentsInput
   asset: Prisma.tb_assetCreateNestedOneWithoutAssignmentsInput
-  request?: Prisma.tb_requestCreateNestedOneWithoutAssignmentsInput
 }
 
 export type tb_asset_assignmentUncheckedCreateWithoutAssignedByInput = {
   id?: number
   userId: number
   assetId: number
-  requestId?: number | null
   assignedAt?: Date | string
   returnedAt?: Date | string | null
 }
@@ -678,7 +602,6 @@ export type tb_asset_assignmentScalarWhereInput = {
   userId?: Prisma.IntFilter<"tb_asset_assignment"> | number
   assetId?: Prisma.IntFilter<"tb_asset_assignment"> | number
   assignedById?: Prisma.IntFilter<"tb_asset_assignment"> | number
-  requestId?: Prisma.IntNullableFilter<"tb_asset_assignment"> | number | null
   assignedAt?: Prisma.DateTimeFilter<"tb_asset_assignment"> | Date | string
   returnedAt?: Prisma.DateTimeNullableFilter<"tb_asset_assignment"> | Date | string | null
 }
@@ -704,14 +627,12 @@ export type tb_asset_assignmentCreateWithoutAssetInput = {
   returnedAt?: Date | string | null
   user: Prisma.tb_userCreateNestedOneWithoutAssignmentsInput
   assignedBy: Prisma.tb_userCreateNestedOneWithoutAssignmentsGivenInput
-  request?: Prisma.tb_requestCreateNestedOneWithoutAssignmentsInput
 }
 
 export type tb_asset_assignmentUncheckedCreateWithoutAssetInput = {
   id?: number
   userId: number
   assignedById: number
-  requestId?: number | null
   assignedAt?: Date | string
   returnedAt?: Date | string | null
 }
@@ -742,54 +663,10 @@ export type tb_asset_assignmentUpdateManyWithWhereWithoutAssetInput = {
   data: Prisma.XOR<Prisma.tb_asset_assignmentUpdateManyMutationInput, Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutAssetInput>
 }
 
-export type tb_asset_assignmentCreateWithoutRequestInput = {
-  assignedAt?: Date | string
-  returnedAt?: Date | string | null
-  user: Prisma.tb_userCreateNestedOneWithoutAssignmentsInput
-  assignedBy: Prisma.tb_userCreateNestedOneWithoutAssignmentsGivenInput
-  asset: Prisma.tb_assetCreateNestedOneWithoutAssignmentsInput
-}
-
-export type tb_asset_assignmentUncheckedCreateWithoutRequestInput = {
-  id?: number
-  userId: number
-  assetId: number
-  assignedById: number
-  assignedAt?: Date | string
-  returnedAt?: Date | string | null
-}
-
-export type tb_asset_assignmentCreateOrConnectWithoutRequestInput = {
-  where: Prisma.tb_asset_assignmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.tb_asset_assignmentCreateWithoutRequestInput, Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput>
-}
-
-export type tb_asset_assignmentCreateManyRequestInputEnvelope = {
-  data: Prisma.tb_asset_assignmentCreateManyRequestInput | Prisma.tb_asset_assignmentCreateManyRequestInput[]
-  skipDuplicates?: boolean
-}
-
-export type tb_asset_assignmentUpsertWithWhereUniqueWithoutRequestInput = {
-  where: Prisma.tb_asset_assignmentWhereUniqueInput
-  update: Prisma.XOR<Prisma.tb_asset_assignmentUpdateWithoutRequestInput, Prisma.tb_asset_assignmentUncheckedUpdateWithoutRequestInput>
-  create: Prisma.XOR<Prisma.tb_asset_assignmentCreateWithoutRequestInput, Prisma.tb_asset_assignmentUncheckedCreateWithoutRequestInput>
-}
-
-export type tb_asset_assignmentUpdateWithWhereUniqueWithoutRequestInput = {
-  where: Prisma.tb_asset_assignmentWhereUniqueInput
-  data: Prisma.XOR<Prisma.tb_asset_assignmentUpdateWithoutRequestInput, Prisma.tb_asset_assignmentUncheckedUpdateWithoutRequestInput>
-}
-
-export type tb_asset_assignmentUpdateManyWithWhereWithoutRequestInput = {
-  where: Prisma.tb_asset_assignmentScalarWhereInput
-  data: Prisma.XOR<Prisma.tb_asset_assignmentUpdateManyMutationInput, Prisma.tb_asset_assignmentUncheckedUpdateManyWithoutRequestInput>
-}
-
 export type tb_asset_assignmentCreateManyUserInput = {
   id?: number
   assetId: number
   assignedById: number
-  requestId?: number | null
   assignedAt?: Date | string
   returnedAt?: Date | string | null
 }
@@ -798,7 +675,6 @@ export type tb_asset_assignmentCreateManyAssignedByInput = {
   id?: number
   userId: number
   assetId: number
-  requestId?: number | null
   assignedAt?: Date | string
   returnedAt?: Date | string | null
 }
@@ -808,14 +684,12 @@ export type tb_asset_assignmentUpdateWithoutUserInput = {
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignedBy?: Prisma.tb_userUpdateOneRequiredWithoutAssignmentsGivenNestedInput
   asset?: Prisma.tb_assetUpdateOneRequiredWithoutAssignmentsNestedInput
-  request?: Prisma.tb_requestUpdateOneWithoutAssignmentsNestedInput
 }
 
 export type tb_asset_assignmentUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   assetId?: Prisma.IntFieldUpdateOperationsInput | number
   assignedById?: Prisma.IntFieldUpdateOperationsInput | number
-  requestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -824,7 +698,6 @@ export type tb_asset_assignmentUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   assetId?: Prisma.IntFieldUpdateOperationsInput | number
   assignedById?: Prisma.IntFieldUpdateOperationsInput | number
-  requestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -834,14 +707,12 @@ export type tb_asset_assignmentUpdateWithoutAssignedByInput = {
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.tb_userUpdateOneRequiredWithoutAssignmentsNestedInput
   asset?: Prisma.tb_assetUpdateOneRequiredWithoutAssignmentsNestedInput
-  request?: Prisma.tb_requestUpdateOneWithoutAssignmentsNestedInput
 }
 
 export type tb_asset_assignmentUncheckedUpdateWithoutAssignedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   assetId?: Prisma.IntFieldUpdateOperationsInput | number
-  requestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -850,7 +721,6 @@ export type tb_asset_assignmentUncheckedUpdateManyWithoutAssignedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   assetId?: Prisma.IntFieldUpdateOperationsInput | number
-  requestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -859,7 +729,6 @@ export type tb_asset_assignmentCreateManyAssetInput = {
   id?: number
   userId: number
   assignedById: number
-  requestId?: number | null
   assignedAt?: Date | string
   returnedAt?: Date | string | null
 }
@@ -869,14 +738,12 @@ export type tb_asset_assignmentUpdateWithoutAssetInput = {
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.tb_userUpdateOneRequiredWithoutAssignmentsNestedInput
   assignedBy?: Prisma.tb_userUpdateOneRequiredWithoutAssignmentsGivenNestedInput
-  request?: Prisma.tb_requestUpdateOneWithoutAssignmentsNestedInput
 }
 
 export type tb_asset_assignmentUncheckedUpdateWithoutAssetInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   assignedById?: Prisma.IntFieldUpdateOperationsInput | number
-  requestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -884,42 +751,6 @@ export type tb_asset_assignmentUncheckedUpdateWithoutAssetInput = {
 export type tb_asset_assignmentUncheckedUpdateManyWithoutAssetInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedById?: Prisma.IntFieldUpdateOperationsInput | number
-  requestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-}
-
-export type tb_asset_assignmentCreateManyRequestInput = {
-  id?: number
-  userId: number
-  assetId: number
-  assignedById: number
-  assignedAt?: Date | string
-  returnedAt?: Date | string | null
-}
-
-export type tb_asset_assignmentUpdateWithoutRequestInput = {
-  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  user?: Prisma.tb_userUpdateOneRequiredWithoutAssignmentsNestedInput
-  assignedBy?: Prisma.tb_userUpdateOneRequiredWithoutAssignmentsGivenNestedInput
-  asset?: Prisma.tb_assetUpdateOneRequiredWithoutAssignmentsNestedInput
-}
-
-export type tb_asset_assignmentUncheckedUpdateWithoutRequestInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  assetId?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedById?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-}
-
-export type tb_asset_assignmentUncheckedUpdateManyWithoutRequestInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  assetId?: Prisma.IntFieldUpdateOperationsInput | number
   assignedById?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -932,13 +763,11 @@ export type tb_asset_assignmentSelect<ExtArgs extends runtime.Types.Extensions.I
   userId?: boolean
   assetId?: boolean
   assignedById?: boolean
-  requestId?: boolean
   assignedAt?: boolean
   returnedAt?: boolean
   user?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   assignedBy?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
-  request?: boolean | Prisma.tb_asset_assignment$requestArgs<ExtArgs>
 }, ExtArgs["result"]["tb_asset_assignment"]>
 
 export type tb_asset_assignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -946,13 +775,11 @@ export type tb_asset_assignmentSelectCreateManyAndReturn<ExtArgs extends runtime
   userId?: boolean
   assetId?: boolean
   assignedById?: boolean
-  requestId?: boolean
   assignedAt?: boolean
   returnedAt?: boolean
   user?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   assignedBy?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
-  request?: boolean | Prisma.tb_asset_assignment$requestArgs<ExtArgs>
 }, ExtArgs["result"]["tb_asset_assignment"]>
 
 export type tb_asset_assignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -960,13 +787,11 @@ export type tb_asset_assignmentSelectUpdateManyAndReturn<ExtArgs extends runtime
   userId?: boolean
   assetId?: boolean
   assignedById?: boolean
-  requestId?: boolean
   assignedAt?: boolean
   returnedAt?: boolean
   user?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   assignedBy?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
-  request?: boolean | Prisma.tb_asset_assignment$requestArgs<ExtArgs>
 }, ExtArgs["result"]["tb_asset_assignment"]>
 
 export type tb_asset_assignmentSelectScalar = {
@@ -974,29 +799,25 @@ export type tb_asset_assignmentSelectScalar = {
   userId?: boolean
   assetId?: boolean
   assignedById?: boolean
-  requestId?: boolean
   assignedAt?: boolean
   returnedAt?: boolean
 }
 
-export type tb_asset_assignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "assetId" | "assignedById" | "requestId" | "assignedAt" | "returnedAt", ExtArgs["result"]["tb_asset_assignment"]>
+export type tb_asset_assignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "assetId" | "assignedById" | "assignedAt" | "returnedAt", ExtArgs["result"]["tb_asset_assignment"]>
 export type tb_asset_assignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   assignedBy?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
-  request?: boolean | Prisma.tb_asset_assignment$requestArgs<ExtArgs>
 }
 export type tb_asset_assignmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   assignedBy?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
-  request?: boolean | Prisma.tb_asset_assignment$requestArgs<ExtArgs>
 }
 export type tb_asset_assignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   assignedBy?: boolean | Prisma.tb_userDefaultArgs<ExtArgs>
   asset?: boolean | Prisma.tb_assetDefaultArgs<ExtArgs>
-  request?: boolean | Prisma.tb_asset_assignment$requestArgs<ExtArgs>
 }
 
 export type $tb_asset_assignmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1005,14 +826,12 @@ export type $tb_asset_assignmentPayload<ExtArgs extends runtime.Types.Extensions
     user: Prisma.$tb_userPayload<ExtArgs>
     assignedBy: Prisma.$tb_userPayload<ExtArgs>
     asset: Prisma.$tb_assetPayload<ExtArgs>
-    request: Prisma.$tb_requestPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userId: number
     assetId: number
     assignedById: number
-    requestId: number | null
     assignedAt: Date
     returnedAt: Date | null
   }, ExtArgs["result"]["tb_asset_assignment"]>
@@ -1412,7 +1231,6 @@ export interface Prisma__tb_asset_assignmentClient<T, Null = never, ExtArgs exte
   user<T extends Prisma.tb_userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_userDefaultArgs<ExtArgs>>): Prisma.Prisma__tb_userClient<runtime.Types.Result.GetResult<Prisma.$tb_userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignedBy<T extends Prisma.tb_userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_userDefaultArgs<ExtArgs>>): Prisma.Prisma__tb_userClient<runtime.Types.Result.GetResult<Prisma.$tb_userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   asset<T extends Prisma.tb_assetDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_assetDefaultArgs<ExtArgs>>): Prisma.Prisma__tb_assetClient<runtime.Types.Result.GetResult<Prisma.$tb_assetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  request<T extends Prisma.tb_asset_assignment$requestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tb_asset_assignment$requestArgs<ExtArgs>>): Prisma.Prisma__tb_requestClient<runtime.Types.Result.GetResult<Prisma.$tb_requestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1446,7 +1264,6 @@ export interface tb_asset_assignmentFieldRefs {
   readonly userId: Prisma.FieldRef<"tb_asset_assignment", 'Int'>
   readonly assetId: Prisma.FieldRef<"tb_asset_assignment", 'Int'>
   readonly assignedById: Prisma.FieldRef<"tb_asset_assignment", 'Int'>
-  readonly requestId: Prisma.FieldRef<"tb_asset_assignment", 'Int'>
   readonly assignedAt: Prisma.FieldRef<"tb_asset_assignment", 'DateTime'>
   readonly returnedAt: Prisma.FieldRef<"tb_asset_assignment", 'DateTime'>
 }
@@ -1847,25 +1664,6 @@ export type tb_asset_assignmentDeleteManyArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many tb_asset_assignments to delete.
    */
   limit?: number
-}
-
-/**
- * tb_asset_assignment.request
- */
-export type tb_asset_assignment$requestArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the tb_request
-   */
-  select?: Prisma.tb_requestSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the tb_request
-   */
-  omit?: Prisma.tb_requestOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.tb_requestInclude<ExtArgs> | null
-  where?: Prisma.tb_requestWhereInput
 }
 
 /**

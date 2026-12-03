@@ -55,7 +55,6 @@ export const ModelName = {
   tb_role: 'tb_role',
   tb_asset: 'tb_asset',
   tb_asset_status: 'tb_asset_status',
-  tb_request: 'tb_request',
   tb_asset_assignment: 'tb_asset_assignment',
   tb_asset_log: 'tb_asset_log'
 } as const
@@ -136,28 +135,11 @@ export const Tb_asset_statusScalarFieldEnum = {
 export type Tb_asset_statusScalarFieldEnum = (typeof Tb_asset_statusScalarFieldEnum)[keyof typeof Tb_asset_statusScalarFieldEnum]
 
 
-export const Tb_requestScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  assetId: 'assetId',
-  reason: 'reason',
-  status: 'status',
-  approvedById: 'approvedById',
-  decidedAt: 'decidedAt',
-  decisionNote: 'decisionNote',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type Tb_requestScalarFieldEnum = (typeof Tb_requestScalarFieldEnum)[keyof typeof Tb_requestScalarFieldEnum]
-
-
 export const Tb_asset_assignmentScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   assetId: 'assetId',
   assignedById: 'assignedById',
-  requestId: 'requestId',
   assignedAt: 'assignedAt',
   returnedAt: 'returnedAt'
 } as const

@@ -24,13 +24,13 @@ const ROLES = [
   },
 ];
 
-const ASSET_STATUSES = [
-  { name: 'AVAILABLE', description: 'Ready to be assigned' },
-  { name: 'IN_USE', description: 'Currently assigned to a user' },
-  { name: 'REPAIR', description: 'Under repair' },
-  { name: 'LOST', description: 'Reported lost' },
-  { name: 'RETIRED', description: 'No longer in service' },
-];
+  const ASSET_STATUSES = [
+    { name: 'AVAILABLE', description: 'Ready to be assigned' },
+    { name: 'ASSIGNED', description: 'Currently assigned to a user' },
+    { name: 'REPAIR', description: 'Under repair' },
+    { name: 'LOST', description: 'Reported lost' },
+    { name: 'RETIRED', description: 'No longer in service' },
+  ];
 
 async function main() {
   for (const role of ROLES) {

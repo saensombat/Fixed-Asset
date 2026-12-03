@@ -51,37 +51,43 @@ export class AssetAssignmentsService {
     // ---------- Create ----------
 
     // POST /asset-assignments
+    // POST /asset-assignments
     async createAssetAssign(
         dto: CreateAssetAssignmentsDto,
         actorId: number,
     ): Promise<tb_asset_assignment> {
         try {
-            //!SECTION ใช้ transaction เพื่อให้การสร้าง asset assignment และ log เป็น atomic operation
+            // ใช้ transaction เพื่อให้ assignment, อัปเดตสถานะ asset และ log เป็น atomic
             return await this.prismaService.$transaction(async (tx) => {
 
-                //!SECTION ค้นหา User และ Asset ก่อน เพื่อให้ error อ่านง่าย และกันการ assign asset ที่ไม่สามารถ assign ได้
+                // 1. ตรวจสอบ User
                 const user = await tx.tb_user.findFirst({
                     where: { id: dto.userId, status: UserStatus.ACTIVE },
                     select: { id: true },
                 });
-
-                //!SECTION ตรวจสอบว่า User มีอยู่และเป็น Active
                 if (!user) throw new NotFoundException('User not found or inactive');
 
-                //!SECTION ตรวจสอบว่า Asset มีอยู่และไม่อยู่ในสถานะที่ไม่สามารถ assign ได้
+                // 2. ตรวจสอบ Asset
                 const asset = await tx.tb_asset.findUnique({
                     where: { id: dto.assetId },
                     include: { status: { select: { name: true } } },
                 });
-
-                //!SECTION ตรวจสอบว่า Asset มีอยู่และไม่อยู่ในสถานะที่ไม่สามารถ assign ได้
                 if (!asset) throw new NotFoundException('Asset not found');
 
-                //!SECTION ตรวจสอบว่า Asset ไม่อยู่ในสถานะที่ไม่สามารถ assign ได้
                 if (BLOCKED_ASSET_STATUSES.includes(asset.status.name)) {
                     throw new ConflictException(
                         `Asset cannot be assigned (status: ${asset.status.name})`,
                     );
+                }
+
+                // 3. ดึง status ASSIGNED ครั้งเดียว
+                const assignedStatus = await tx.tb_asset_status.findUniqueOrThrow({
+                    where: { name: 'ASSIGNED' },
+                });
+
+                // สถานะเป็น ASSIGNED อยู่แล้ว
+                if (asset.statusId === assignedStatus.id) {
+                    throw new ConflictException('Asset already assigned');
                 }
 
                 // เช็กไว้เพื่อให้ error อ่านง่าย ตัวกันจริงคือ partial unique index ใน DB
@@ -89,11 +95,20 @@ export class AssetAssignmentsService {
                     where: { assetId: dto.assetId, returnedAt: null },
                     select: { id: true },
                 });
-
-                //!SECTION ตรวจสอบว่า Asset ไม่ได้ถูก assign อยู่แล้ว (returnedAt: null)
                 if (active) throw new ConflictException('Asset already assigned');
 
-                //!SECTION สร้าง Asset Assignment และ Log ใน Transaction เดียวกัน
+                // 4. Optimistic lock: where = สถานะที่อ่านมา, data = สถานะใหม่
+                const updatedAsset = await tx.tb_asset.updateMany({
+                    where: { id: dto.assetId, statusId: asset.statusId },
+                    data: { statusId: assignedStatus.id },
+                });
+                if (updatedAsset.count === 0) {
+                    throw new ConflictException(
+                        'Asset status was changed by another process',
+                    );
+                }
+
+                // 5. สร้าง assignment
                 const assignment = await tx.tb_asset_assignment.create({
                     data: {
                         userId: dto.userId,
@@ -102,21 +117,19 @@ export class AssetAssignmentsService {
                     },
                 });
 
-                //!SECTION สร้าง Log การ assign asset
+                // 6. สร้าง log
                 await tx.tb_asset_log.create({
                     data: {
                         assetId: dto.assetId,
-                        actorId: actorId,
+                        actorId,
                         targetUserId: dto.userId,
                         action: AssetLogAction.ASSIGNED,
                     },
                 });
 
-                //!SECTION คืนค่า assignment ที่สร้างขึ้น
                 return assignment;
             });
         } catch (e) {
-            //!SECTION ถ้า error เป็น KnownRequestError ของ Prisma ให้แปลงเป็น HTTP Exception ที่เหมาะสม
             this.rethrow(e, 'Failed to create asset assignment');
         }
     }
@@ -124,23 +137,80 @@ export class AssetAssignmentsService {
     // ---------- Return ----------
 
     // PATCH /asset-assignments/:id/return
-    async returnAsset(id: number, actorId: number): Promise<tb_asset_assignment> {
+
+
+    async returnAsset(
+        id: number,
+        actorId: number
+    ): Promise<tb_asset_assignment> {
         try {
             return await this.prismaService.$transaction(async (tx) => {
+
+                //!SECTION 1. ค้นหา Assignment
                 const assignment = await tx.tb_asset_assignment.findUnique({
                     where: { id },
                 });
-                if (!assignment) throw new NotFoundException('Assignment not found');
 
-                // เงื่อนไข returnedAt: null กันการคืนซ้ำและ race condition
-                const result = await tx.tb_asset_assignment.updateMany({
-                    where: { id, returnedAt: null },
-                    data: { returnedAt: new Date() },
-                });
-                if (result.count === 0) {
+                if (!assignment) {
+                    throw new NotFoundException('Assignment not found');
+                }
+
+                //!SECTION 2. ตรวจสอบว่า Assignment ยังไม่ถูกคืน
+                if (assignment.returnedAt !== null) {
                     throw new ConflictException('Asset already returned');
                 }
 
+                //!SECTION 3. ค้นหา Status AVAILABLE และ ASSIGNED
+                const [assignedStatus, availableStatus] = await Promise.all([
+                    tx.tb_asset_status.findUnique({
+                        where: { name: 'ASSIGNED' },
+                    }),
+                    tx.tb_asset_status.findUnique({
+                        where: { name: 'AVAILABLE' },
+                    }),
+                ]);
+
+                if (!assignedStatus) {
+                    throw new NotFoundException('ASSIGNED status not found');
+                }
+
+                if (!availableStatus) {
+                    throw new NotFoundException('AVAILABLE status not found');
+                }
+
+                //!SECTION 4. ตรวจสอบและเปลี่ยนสถานะ Asset
+                const updatedAsset = await tx.tb_asset.updateMany({
+                    where: {
+                        id: assignment.assetId,
+                        statusId: assignedStatus.id,
+                    },
+                    data: {
+                        statusId: availableStatus.id,
+                    },
+                });
+
+                if (updatedAsset.count === 0) {
+                    throw new ConflictException(
+                        'Asset is not in ASSIGNED status'
+                    );
+                }
+
+                //!SECTION 5. บันทึกเวลาคืน Assignment
+                const updatedAssignment = await tx.tb_asset_assignment.updateMany({
+                    where: {
+                        id,
+                        returnedAt: null,
+                    },
+                    data: {
+                        returnedAt: new Date(),
+                    },
+                });
+
+                if (updatedAssignment.count === 0) {
+                    throw new ConflictException('Asset already returned');
+                }
+
+                //!SECTION 6. สร้าง Log การคืน Asset
                 await tx.tb_asset_log.create({
                     data: {
                         assetId: assignment.assetId,
@@ -150,12 +220,18 @@ export class AssetAssignmentsService {
                     },
                 });
 
-                return tx.tb_asset_assignment.findUniqueOrThrow({ where: { id } });
+                //!SECTION 7. คืนข้อมูล Assignment
+                return await tx.tb_asset_assignment.findUniqueOrThrow({
+                    where: { id },
+                });
             });
+
         } catch (e) {
             this.rethrow(e, 'Failed to return asset');
         }
     }
+
+
 
     // ---------- Error handling ----------
 

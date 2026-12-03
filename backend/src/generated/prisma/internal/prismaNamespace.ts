@@ -401,7 +401,6 @@ export const ModelName = {
   tb_role: 'tb_role',
   tb_asset: 'tb_asset',
   tb_asset_status: 'tb_asset_status',
-  tb_request: 'tb_request',
   tb_asset_assignment: 'tb_asset_assignment',
   tb_asset_log: 'tb_asset_log'
 } as const
@@ -419,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tb_user" | "tb_role" | "tb_asset" | "tb_asset_status" | "tb_request" | "tb_asset_assignment" | "tb_asset_log"
+    modelProps: "tb_user" | "tb_role" | "tb_asset" | "tb_asset_status" | "tb_asset_assignment" | "tb_asset_log"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -719,80 +718,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    tb_request: {
-      payload: Prisma.$tb_requestPayload<ExtArgs>
-      fields: Prisma.tb_requestFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.tb_requestFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.tb_requestFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>
-        }
-        findFirst: {
-          args: Prisma.tb_requestFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.tb_requestFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>
-        }
-        findMany: {
-          args: Prisma.tb_requestFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>[]
-        }
-        create: {
-          args: Prisma.tb_requestCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>
-        }
-        createMany: {
-          args: Prisma.tb_requestCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.tb_requestCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>[]
-        }
-        delete: {
-          args: Prisma.tb_requestDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>
-        }
-        update: {
-          args: Prisma.tb_requestUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>
-        }
-        deleteMany: {
-          args: Prisma.tb_requestDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.tb_requestUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.tb_requestUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>[]
-        }
-        upsert: {
-          args: Prisma.tb_requestUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tb_requestPayload>
-        }
-        aggregate: {
-          args: Prisma.Tb_requestAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTb_request>
-        }
-        groupBy: {
-          args: Prisma.tb_requestGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Tb_requestGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.tb_requestCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Tb_requestCountAggregateOutputType> | number
-        }
-      }
-    }
     tb_asset_assignment: {
       payload: Prisma.$tb_asset_assignmentPayload<ExtArgs>
       fields: Prisma.tb_asset_assignmentFieldRefs
@@ -1040,28 +965,11 @@ export const Tb_asset_statusScalarFieldEnum = {
 export type Tb_asset_statusScalarFieldEnum = (typeof Tb_asset_statusScalarFieldEnum)[keyof typeof Tb_asset_statusScalarFieldEnum]
 
 
-export const Tb_requestScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  assetId: 'assetId',
-  reason: 'reason',
-  status: 'status',
-  approvedById: 'approvedById',
-  decidedAt: 'decidedAt',
-  decisionNote: 'decisionNote',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type Tb_requestScalarFieldEnum = (typeof Tb_requestScalarFieldEnum)[keyof typeof Tb_requestScalarFieldEnum]
-
-
 export const Tb_asset_assignmentScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   assetId: 'assetId',
   assignedById: 'assignedById',
-  requestId: 'requestId',
   assignedAt: 'assignedAt',
   returnedAt: 'returnedAt'
 } as const
@@ -1197,20 +1105,6 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
-    
-
-
-/**
- * Reference to a field of type 'RequestStatus'
- */
-export type EnumRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequestStatus'>
-    
-
-
-/**
- * Reference to a field of type 'RequestStatus[]'
- */
-export type ListEnumRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequestStatus[]'>
     
 
 
@@ -1410,7 +1304,6 @@ export type GlobalOmitConfig = {
   tb_role?: Prisma.tb_roleOmit
   tb_asset?: Prisma.tb_assetOmit
   tb_asset_status?: Prisma.tb_asset_statusOmit
-  tb_request?: Prisma.tb_requestOmit
   tb_asset_assignment?: Prisma.tb_asset_assignmentOmit
   tb_asset_log?: Prisma.tb_asset_logOmit
 }
